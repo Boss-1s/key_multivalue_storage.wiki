@@ -1,6 +1,8 @@
 # Roadmap
-This is the roadmap for kms. As time goes along, more and more items may be added to this roadmap.
+This is the roadmap for kms. As time goes on, more and more items may be added to this roadmap.
+
 [**Learn more about the versioning system**](https://github.com/Boss-1s/key_multivalue_storage/blob/main/SECURITY.md#official-versioning)
+
 [**Learn about supported versions**](https://github.com/Boss-1s/key_multivalue_storage/blob/main/SECURITY.md#supported-versions)
 
 ## Project Branches & Release Logic
