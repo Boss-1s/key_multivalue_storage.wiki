@@ -19,19 +19,20 @@ Once upon a time, this was just a small project to solve a problem: the over-ste
 - [Deleting]
 - [`Storage` Object Special Methods and Representations]
 ## Resources
-- [Examples]
-- [Security Policy and Versioning](https://github.com/Boss-1s/key_multivalue_storage/blob/main/SECURITY.md)
+- [Examples](https://github.com/Boss-1s/key_multivalue_storage/wiki/Examples)
+- [Versioning, Release, and Security](https://github.com/Boss-1s/key_multivalue_storage/blob/main/SECURITY.md)
 - [Info on kms-semver2.0]
 - [PyPi Package Page](https://pypi.org/project/key-multivalue-storage/)
 
 ## Contributor Resources
 - [**Structure of the library**]
-- [Changelog]
-- [Roadmap]
+- [Contributor Guidelines](https://github.com/Boss-1s/key_multivalue_storage/blob/main/docs/CONTRIBUTING.md)
+- [Changelog](https://github.com/Boss-1s/key_multivalue_storage/commits/)
+- [Roadmap](https://github.com/Boss-1s/key_multivalue_storage/wiki/Roadmap)
 - [Issues](https://github.com/Boss-1s/key_multivalue_storage/issues)
 - [Pull Requests](https://github.com/Boss-1s/key_multivalue_storage/pulls)
 
-You can contribute to this open-source project by [forking this repo](https://github.com/Boss-1s/key_multivalue_storage/fork), making changes, then opening a [pull request](https://github.com/Boss-1s/key_multivalue_storage/compare).
+You can contribute to this open-source project by [forking this repo](https://github.com/Boss-1s/key_multivalue_storage/fork), making changes, then opening a [pull request](https://github.com/Boss-1s/key_multivalue_storage/compare). Be sure to read through the [guidelines](https://github.com/Boss-1s/key_multivalue_storage/blob/main/docs/CONTRIBUTING.md)!
 
 ## Installation
 Install with `pip`:
