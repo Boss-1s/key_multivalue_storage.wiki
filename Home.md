@@ -121,4 +121,4 @@ Storage(top_lv_key="combine", key_value_pairs=["sk1"="val1"])
 
 **All kms features are documented in the [documentation].**
 
-## Thanks for use kms!
+## Thanks for using kms!
