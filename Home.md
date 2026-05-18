@@ -46,6 +46,7 @@ Or, download the latest version of the `.whl` file [here](https://pypi.org/proje
 You can also choose to download the development environment alongside the package:
 ```sh
 pip install -U key-multivalue-storage[dev]
+```
 
 ## Basic Usage
 - Create a Storage object to prepare the data to be stored:
