@@ -26,23 +26,23 @@ Some of these bugs may be fixed in the release of kms-semver1.3 instead of kms-s
 * 
 
 ## Possible Future Features
-In kms-semver1.3:
+#### kms-semver1.3:
 * Seperate modules for each class (`Load`, `Edit`, and `Delete` classes) instead of nesting them under `Storage`
 * Complete metadata
 * more...?
 
-In kms-semver1.4:
+#### kms-semver1.4:
 * Make certain functions accept a `Storage` object so that advanced operators can be avoided
 * Make certain functions return `Storage` objects instead of `None`
 * Partial logging.Logger support
 * more...?
 
-In kms-semver1.5:
+#### kms-semver1.5:
 * Complete logging.Logger support
 * Partial YAML parsing support for automation... (will talk more about this when it comes up)
 * more...?
 
-In kms-semver1.6:
+#### kms-semver1.6:
 * Custom UUIDv7 library so that no fallback to UUIDv4 is necessary
 * Complete YAML parsing support for automation...
 * more...?
