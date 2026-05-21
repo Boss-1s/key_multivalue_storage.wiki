@@ -51,7 +51,7 @@ pip install -U key-multivalue-storage[dev]
 ## Basic Usage
 - Create a Storage object to prepare the data to be stored:
 ```py
-from key-multivalue-storage import Storage
+from key_multivalue_storage import Storage # note the module name!
 my-db = Storage("my_top_level_key", mysubkey="myvalue", myothersk="anotherval")
 ```
 - To store the object, use `Storage.store()`.
