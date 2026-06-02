@@ -23,7 +23,7 @@ kms will **NEVER** have the following features:
 
 ## Known Bugs
 Some of these bugs may be fixed in the release of kms-semver1.3 instead of kms-semver1.2.x. These bugs are notated with a ".
-* 
+* **Variable typo in Delete**
 
 ## Possible Future Features
 #### kms-semver1.3:
@@ -35,6 +35,7 @@ Some of these bugs may be fixed in the release of kms-semver1.3 instead of kms-s
 * Make certain functions accept a `Storage` object so that advanced operators can be avoided
 * Make certain functions return `Storage` objects instead of `None`
 * Partial logging.Logger support
+* Native scratchattach support
 * more...?
 
 #### kms-semver1.5:
@@ -48,7 +49,7 @@ Some of these bugs may be fixed in the release of kms-semver1.3 instead of kms-s
 * more...?
 
 ## Breaking Changes in kms-semver1.3
-* All metadata variables from kms-semver1.2.2 was renamed. Consider changing these in your code in kms-semver1.2.3, as a `DeprecationWarning` will be issued then.
+* All metadata variables from kms-semver1.2.2 was renamed. Consider changing these in your code in kms-semver1.2.4, as a `DeprecationWarning` will be issued then.
 
 | Old name | New name |
 | :------: | :------: |
