@@ -11,6 +11,9 @@ Once upon a time, this was just a small project to solve a problem: the over-ste
 [![PyPI - Version](https://img.shields.io/pypi/v/key-multivalue-storage?style=for-the-badge&label=Latest&color=teal)](https://github.com/Boss-1s/key_multivalue_storage/releases)
 
 ### It is __strongly__ recommended to learn Python before using kms. The best environment to learn in is CPython 3.12 for this library.
+
+> Please do note that throughout this repository, the library `key-multivalue-storage` may also be referred to as its repo/package name (`key_multivalue_storage`) or its abbreviation (`kms`).
+
 ## Documentation
 - ****Documentation****
 - [`Storage`]
@@ -47,6 +50,7 @@ You can also choose to download the development environment alongside the packag
 ```sh
 pip install -U key-multivalue-storage[dev]
 ```
+From kms-semver1.3 and onward, the development package will contain both Pylint and Griffe. Versions before that but after kms-semver1.2.2 will contain Pylint only.
 
 ## Basic Usage
 - Create a Storage object to prepare the data to be stored:
