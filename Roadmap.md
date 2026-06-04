@@ -29,7 +29,8 @@ Some of these bugs may be fixed in the release of kms-semver1.3 instead of kms-s
 #### kms-semver1.3:
 * Seperate modules for each class (`Load`, `Edit`, and `Delete` classes) instead of nesting them under `Storage`
 * Complete metadata
-* more...?
+* Complete docstring refactorization
+* Complete module seperation
 
 #### kms-semver1.4:
 * Make certain functions accept a `Storage` object so that advanced operators can be avoided
