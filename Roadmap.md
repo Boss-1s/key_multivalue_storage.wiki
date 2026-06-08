@@ -23,14 +23,14 @@ kms will **NEVER** have the following features:
 
 ## Known Bugs
 Some of these bugs may be fixed in the release of kms-semver1.3 instead of kms-semver1.2.x. These bugs are notated with a ".
-* **Variable typo in Delete**
+* None right now
 
 ## Possible Future Features
 #### kms-semver1.3:
-* Seperate modules for each class (`Load`, `Edit`, and `Delete` classes) instead of nesting them under `Storage`
+* Separate modules for each class (`Load`, `Edit`, and `Delete` classes) instead of nesting them under `Storage`
 * Complete metadata
 * Complete docstring refactorization
-* Complete module seperation
+* Complete module separation
 
 #### kms-semver1.4:
 * Make certain functions accept a `Storage` object so that advanced operators can be avoided
@@ -49,8 +49,8 @@ Some of these bugs may be fixed in the release of kms-semver1.3 instead of kms-s
 * Complete YAML parsing support for automation...
 * more...?
 
-## Breaking Changes in kms-semver1.3
-* All metadata variables from kms-semver1.2.2 was renamed. Consider changing these in your code in kms-semver1.2.4, as a `DeprecationWarning` will be issued then.
+## Breaking Changes in kms-semver1.3 (so far)
+* **All metadata variables from `kms-semver1.2.2` was renamed.** Consider updating to `kms-v1.2.3/2026.06.05` (using `pip install key-multivalue-storage===1.2.3.20260605`) or later and changing the old names to the new ones in your code.
 
 | Old name | New name |
 | :------: | :------: |
@@ -58,7 +58,10 @@ Some of these bugs may be fixed in the release of kms-semver1.3 instead of kms-s
 | `DATE_VERSION` |`calver` |
 | `LAST_UPDATE` | `last_update` |
 
-* more...?
+* In `Delete.by_propkey`: **the required argument `top_level_key` will be renamed to `top_lv_key`, to match with the other modules. *This should not affect normal performance***, *unless* you assign the arguments like this:
+```py
+Storage.Delete.by_propkey(_,top_lv_key='key')
+```
 
 
 [See more info about kms-semver2.0 here.]
