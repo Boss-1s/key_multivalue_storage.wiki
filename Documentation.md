@@ -66,10 +66,14 @@ The `Storage` class is the main class in this library, in which all operations r
 ### Parameters
 ### Constants
 ### Methods
+#### Regular Methods
+##### `Storage.store(file_path: str)`
+#### Special Methods
 ### Usage
 ### Other Info
 ## `Storage.Load`
 ### Methods
+##### `Storage.Load.by_key(file_path: str, top_lv_key: Any)`
 ### Usage
 ### Other Info
 ## `Storage.Edit`
