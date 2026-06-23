@@ -24,7 +24,7 @@ Once upon a time, this was just a small project to solve a problem: the over-ste
 ## Resources
 - [Examples](https://github.com/Boss-1s/key_multivalue_storage/wiki/Examples)
 - [Versioning, Release, and Security](https://github.com/Boss-1s/key_multivalue_storage/blob/main/SECURITY.md)
-- [Info on kms-semver2.0]
+- [Info on kms-semver2.0](https://github.com/Boss-1s/key_multivalue_storage/wiki/Roadmap#kms-semver20-20270817)
 - [PyPi Package Page](https://pypi.org/project/key-multivalue-storage/)
 
 ## Contributor Resources
