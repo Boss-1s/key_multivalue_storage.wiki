@@ -81,5 +81,8 @@ The `Storage` class is the main class in this library, in which all operations r
 ### Usage
 ### Other Info
 # Custom Warnings and Exceptions
-## kms.AdditionFailureWarning
-## kms.SubtractionFailureWarning
+> [!WARN]
+> In kms-semver1.3.0, these warnings and exceptions will no longer fall under `kms.Storage` but rather just `kms`.
+## kms.Storage.DeleteWarning
+## kms.Storage.AdditionFailureWarning
+## kms.Storage.SubtractionFailureWarning
