@@ -69,20 +69,14 @@ The `Storage` class is the main class in this library, in which all operations r
 ### Usage
 ### Other Info
 ## `Storage.Load`
-### Parameters
-### Constants
 ### Methods
 ### Usage
 ### Other Info
 ## `Storage.Edit`
-### Parameters
-### Constants
 ### Methods
 ### Usage
 ### Other Info
 ## `Storage.Delete`
-### Parameters
-### Constants
 ### Methods
 ### Usage
 ### Other Info
