@@ -81,4 +81,5 @@ The `Storage` class is the main class in this library, in which all operations r
 ### Usage
 ### Other Info
 # Custom Warnings and Exceptions
-## kms.
+## kms.AdditionFailureWarning
+## kms.SubtractionFailureWarning
