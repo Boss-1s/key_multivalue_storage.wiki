@@ -21,6 +21,15 @@ pip install key-multivalue-storage[dev]
 > https://pypi.org/project/key-multivalue-storage/#files
 
 # Basic Usage
+> [!TIP]
+> When importing just logic related to `Storage` (i.e. `Storage`, `Load`, `Edit`, `Delete`), the recommended import statement is:
+> ```py
+> from key_multivalue_storage import Storage # note the module name!
+> ```
+> Otherwise, the main recommended import statement stands as:
+> ```py
+> import key_multivalue_storage as kms # note the module name!
+> ```
 - Create a Storage object to prepare the data to be stored:
 ```py
 from key_multivalue_storage import Storage # note the module name!
@@ -51,6 +60,31 @@ Storage.auto_delete_self = True
 # Whether to automatically release the object
 # from memory after certain operations
 ```
-# Classes
-## Class `Storage`
-The `Storage` class is the main piece in this library, in which all operations revolve around. It
+# Main Classes
+## `Storage`
+The `Storage` class is the main class in this library, in which all operations revolve around. It is (so far) the only class in the library that can be instantiated.
+### Parameters
+### Constants
+### Methods
+### Usage
+### Other Info
+## `Storage.Load`
+### Parameters
+### Constants
+### Methods
+### Usage
+### Other Info
+## `Storage.Edit`
+### Parameters
+### Constants
+### Methods
+### Usage
+### Other Info
+## `Storage.Delete`
+### Parameters
+### Constants
+### Methods
+### Usage
+### Other Info
+# Custom Warnings and Exceptions
+## kms.
