@@ -15,12 +15,11 @@ Once upon a time, this was just a small project to solve a problem: the over-ste
 > Please do note that throughout this repository, the library `key-multivalue-storage` may also be referred to as its repo/package name (`key_multivalue_storage`) or its abbreviation (`kms`).
 
 ## Documentation
-- ****Documentation****
-- [`Storage`]
-- [Loading]
-- [Editing]
-- [Deleting]
-- [`Storage` Object Special Methods and Representations]
+- [****Documentation****](https://github.com/Boss-1s/key_multivalue_storage/wiki/Documentation)
+- [`Storage`](https://github.com/Boss-1s/key_multivalue_storage/wiki/Documentation#storage)
+- [Loading](https://github.com/Boss-1s/key_multivalue_storage/wiki/Documentation#storageload)
+- [Editing](https://github.com/Boss-1s/key_multivalue_storage/wiki/Documentation#storageedit)
+- [Deleting](https://github.com/Boss-1s/key_multivalue_storage/wiki/Documentation#storagedelete)
 ## Resources
 - [Examples](https://github.com/Boss-1s/key_multivalue_storage/wiki/Examples)
 - [Versioning, Release, and Security](https://github.com/Boss-1s/key_multivalue_storage/blob/main/SECURITY.md)
@@ -49,7 +48,8 @@ You can also choose to download the development environment alongside the packag
 ```sh
 pip install -U key-multivalue-storage[dev]
 ```
-From kms-semver1.3 and onward, the development package will contain both Pylint and Griffe. Versions before that but after kms-semver1.2.2 will contain Pylint only.
+> [!important]
+> From kms-semver1.3 and onward, the development package will contain both Pylint and Griffe. Versions between kms-semver1.2.2/2026.05.06b and kms-semver1.3 will contain Pylint only.
 
 ## Basic Usage
 - Create a Storage object to prepare the data to be stored:
@@ -77,7 +77,7 @@ Storage(top_lv_key="my_top_level_key", key_value_pairs=["mysubkey"="myvalue", "m
 >>> Storage.Load.keys("database.json")
 ["my_top_level_key"]
 ```
-[*See more about loading here.*]
+[*See more about loading here.*](https://github.com/Boss-1s/key_multivalue_storage/wiki/Documentation#storageload)
 
 **Editing a subkey's name and value within the JSON file:**
 ```py
@@ -97,7 +97,7 @@ Storage(top_lv_key="my_top_level_key", key_value_pairs=["mysubkey"="myvalue", "m
 >>> Storage.Load.values("database.json", "my_top_level_key", keys=True, raw=False)
 ["newkey: myvalue", "myothersk: wow!"]
 ```
-[*See more about editing here.*]
+[*See more about editing here.*](https://github.com/Boss-1s/key_multivalue_storage/wiki/Documentation#storageedit)
 
 **Deleting a subkey-value pair within the JSON file:**
 ```py
@@ -108,7 +108,7 @@ Storage(top_lv_key="my_top_level_key", key_value_pairs=["mysubkey"="myvalue", "m
 >>> Storage.Load.values("database.json", "my_top_level_key", keys=True, raw=False)
 ["newkey: myvalue"]
 ```
-[*See more about deleting here.*]
+[*See more about deleting here.*](https://github.com/Boss-1s/key_multivalue_storage/wiki/Documentation#storagedelete)
 
 **Adding and subtracting two `Storage` instances:**
 ```py
@@ -121,8 +121,8 @@ Storage(top_lv_key="combine", key_value_pairs=["sk1"="val1", "sk2"="val2"])
 >>> print(addStorage)
 Storage(top_lv_key="combine", key_value_pairs=["sk1"="val1"])
 ```
-[*See more about special functions here.*]
+[*See more about special functions here.*](https://github.com/Boss-1s/key_multivalue_storage/wiki/Documentation#special-methods)
 
-**All kms features are documented in the [documentation].**
+**All kms features are documented in the [documentation](https://github.com/Boss-1s/key_multivalue_storage/wiki/Documentation).**
 
-## Thanks for using kms!
+## Thanks for using kms! ❤
