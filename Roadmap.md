@@ -28,26 +28,26 @@ kms will **NEVER** have the following features:
 * None right now
 
 ## Possible Future Features
-#### kms-semver1.3:
+#### kms-semver1.3 (2026/07/10):
 * Separate modules for each class (`Load`, `Edit`, and `Delete` classes) instead of nesting them under `Storage`
 * Complete metadata
 * Complete docstring refactorization
 * Complete module separation
 
-#### kms-semver1.4:
+#### kms-semver1.4 (2026/09/30):
 * Make certain functions accept a `Storage` object so that arithmetic/bitwise operators can be avoided
 * Make certain functions return `Storage` objects instead of `None`
 * Partial logging.Logger support
 * Native scratchattach support
 * more...?
 
-#### kms-semver1.5:
+#### kms-semver1.5 (2027/01/29):
 * Complete logging.Logger support
 * Partial YAML parsing support for automation... (will talk more about this when it comes up)
 * Begin shift to 2.0
 * more...?
 
-#### kms-semver1.6:
+#### kms-semver1.6 (2027/04/15):
 * Custom UUIDv7 library so that no fallback to UUIDv4 is necessary
 * Complete YAML parsing support for automation...
 * more...?
@@ -81,5 +81,10 @@ warnings.filterwarning(category=kms.DeleteWarning) # New, will work properly
 See all other new features in the [release notes](/Boss-1s/key_multivalue_storage/releases).
 
 
-## `kms-semver2.0`
-[See more info about kms-semver2.0 here.]
+## `kms-semver2.0` (2027/08/17)
+**kms-semver2.0.0 is an upcoming, backwards-incompatible update planned for release on August 17th, 2027, exactly two years after the release of kms-v1.0.0/2026.08.17.** This update will bring many changes and features, including the ability to store and read JSON data with SQL querying, store data in YAML files, `MultiStorage` which makes nesting `Storage in `Storage` easier and more Pythonic, and more. All of these features will be built up slowly in the kms-semver1.x releases leading up to this version.
+> [!Note]
+> These lists is incomplete. As time passes and the release gets closer, more things will be added in the lists below.
+### Breaking Changes
+### New Features
+### Changes
