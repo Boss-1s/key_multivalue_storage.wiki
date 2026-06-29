@@ -28,7 +28,7 @@ kms will **NEVER** have the following features:
 * None right now
 
 ## Possible Future Features
-#### kms-semver1.3 (2026/07/10):
+#### kms-semver1.3 (2026/07/27):
 * Separate modules for each class (`Load`, `Edit`, and `Delete` classes) instead of nesting them under `Storage`
 * Complete metadata
 * Complete docstring refactorization
