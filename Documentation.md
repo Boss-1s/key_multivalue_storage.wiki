@@ -16,6 +16,12 @@ You can also install the `dev` extra. This extra provides Pylint on the side, al
 ```sh
 pip install key-multivalue-storage[dev]
 ```
+> [!warning]
+> This extra is only available on versions later than kms-v1.2.2/2026.05.06b.
+
+> [!note]
+> From kms-semver1.3.0 onwards, this extra will also include `griffe` and `kms-testing`.
+
 > [!TIP]
 > No `pip` or `uv`? Install the wheel here:
 > https://pypi.org/project/key-multivalue-storage/#files
