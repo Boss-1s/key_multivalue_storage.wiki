@@ -15,22 +15,22 @@ Once upon a time, this was just a small project to solve a problem: the over-ste
 > Please do note that throughout this repository, the library `key-multivalue-storage` may also be referred to as its repo/package name (`key_multivalue_storage`) or its abbreviation (`kms`).
 
 ## Documentation
-- [****Documentation****](https://github.com/Boss-1s/key_multivalue_storage/wiki/Documentation)
-- [`Storage`](https://github.com/Boss-1s/key_multivalue_storage/wiki/Documentation#storage)
-- [Loading](https://github.com/Boss-1s/key_multivalue_storage/wiki/Documentation#storageload)
-- [Editing](https://github.com/Boss-1s/key_multivalue_storage/wiki/Documentation#storageedit)
-- [Deleting](https://github.com/Boss-1s/key_multivalue_storage/wiki/Documentation#storagedelete)
+- [****Documentation****](Documentation)
+- [`Storage`](Documentation#storage)
+- [Loading](Documentation#storageload)
+- [Editing](Documentation#storageedit)
+- [Deleting](Documentation#storagedelete)
 ## Resources
-- [Examples](https://github.com/Boss-1s/key_multivalue_storage/wiki/Examples)
+- [Examples](Examples)
 - [Versioning, Release, and Security](https://github.com/Boss-1s/key_multivalue_storage/blob/main/SECURITY.md)
-- [Info on kms-semver2.0](https://github.com/Boss-1s/key_multivalue_storage/wiki/Roadmap#kms-semver20-20270817)
+- [Info on kms-semver2.0](Roadmap#kms-semver20-20270817)
 - [PyPi Package Page](https://pypi.org/project/key-multivalue-storage/)
 
 ## Contributor Resources
 - [**Structure of the library**]
 - [Contributor Guidelines](https://github.com/Boss-1s/key_multivalue_storage/blob/main/docs/CONTRIBUTING.md)
 - [Changelog](https://github.com/Boss-1s/key_multivalue_storage/commits/)
-- [Roadmap](https://github.com/Boss-1s/key_multivalue_storage/wiki/Roadmap)
+- [Roadmap](Roadmap)
 - [Issues](https://github.com/Boss-1s/key_multivalue_storage/issues)
 - [Pull Requests](https://github.com/Boss-1s/key_multivalue_storage/pulls)
 
@@ -77,7 +77,7 @@ Storage(top_lv_key="my_top_level_key", key_value_pairs=["mysubkey"="myvalue", "m
 >>> Storage.Load.keys("database.json")
 ["my_top_level_key"]
 ```
-[*See more about loading here.*](https://github.com/Boss-1s/key_multivalue_storage/wiki/Documentation#storageload)
+[*See more about loading here.*](Documentation#storageload)
 
 **Editing a subkey's name and value within the JSON file:**
 ```py
@@ -97,7 +97,7 @@ Storage(top_lv_key="my_top_level_key", key_value_pairs=["mysubkey"="myvalue", "m
 >>> Storage.Load.values("database.json", "my_top_level_key", keys=True, raw=False)
 ["newkey: myvalue", "myothersk: wow!"]
 ```
-[*See more about editing here.*](https://github.com/Boss-1s/key_multivalue_storage/wiki/Documentation#storageedit)
+[*See more about editing here.*](Documentation#storageedit)
 
 **Deleting a subkey-value pair within the JSON file:**
 ```py
@@ -108,7 +108,7 @@ Storage(top_lv_key="my_top_level_key", key_value_pairs=["mysubkey"="myvalue", "m
 >>> Storage.Load.values("database.json", "my_top_level_key", keys=True, raw=False)
 ["newkey: myvalue"]
 ```
-[*See more about deleting here.*](https://github.com/Boss-1s/key_multivalue_storage/wiki/Documentation#storagedelete)
+[*See more about deleting here.*](Documentation#storagedelete)
 
 **Adding and subtracting two `Storage` instances:**
 ```py
@@ -121,8 +121,8 @@ Storage(top_lv_key="combine", key_value_pairs=["sk1"="val1", "sk2"="val2"])
 >>> print(addStorage)
 Storage(top_lv_key="combine", key_value_pairs=["sk1"="val1"])
 ```
-[*See more about special functions here.*](https://github.com/Boss-1s/key_multivalue_storage/wiki/Documentation#special-methods)
+[*See more about special functions here.*](Documentation#special-methods)
 
-**All kms features are documented in the [documentation](https://github.com/Boss-1s/key_multivalue_storage/wiki/Documentation).**
+**All kms features are documented in the [documentation](Documentation).**
 
 ## Thanks for using kms! ❤
