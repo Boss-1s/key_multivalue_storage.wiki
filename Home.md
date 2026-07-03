@@ -48,11 +48,11 @@ You can also choose to download the development environment alongside the packag
 ```sh
 pip install -U key-multivalue-storage[dev]
 ```
-> [!important]
+> [!IMPORTANT]
 > From kms-semver1.3 and onward, the development package will contain both Pylint and Griffe. Versions between kms-semver1.2.2/2026.05.06b and kms-semver1.3 will contain Pylint only.
 
 ## Basic Usage
-- Create a Storage object to prepare the data to be stored:
+- **Create a Storage object to prepare the data to be stored:**
 ```py
 from key_multivalue_storage import Storage # note the module name!
 my-db = Storage("my_top_level_key", mysubkey="myvalue", myothersk="anotherval")
@@ -70,16 +70,17 @@ Storage.auto_delete_self = True
 # from memory after certain operations i.e.
 # Storage.store()
 ```
-**Loading a stored object by a top level key and loading all the top level keys of a JSON file:**
+- **Loading a stored object by a top level key and loading all the top level keys of a JSON file:**
 ```py
 >>> Storage.Load.by_key("database.json", "my_top_level_key")
 Storage(top_lv_key="my_top_level_key", key_value_pairs=["mysubkey"="myvalue", "myothersk"="anotherval"])
 >>> Storage.Load.keys("database.json")
 ["my_top_level_key"]
 ```
-[*See more about loading here.*](Documentation#storageload)
+> [!TIP]
+> [*See more about loading here.*](Documentation#storageload)
 
-**Editing a subkey's name and value within the JSON file:**
+- **Editing a subkey's name and value within the JSON file:**
 ```py
 >>> Storage.Edit.propkey("database.json", # file_path
                          "my_top_level_key", # top_lv_key
@@ -97,9 +98,10 @@ Storage(top_lv_key="my_top_level_key", key_value_pairs=["mysubkey"="myvalue", "m
 >>> Storage.Load.values("database.json", "my_top_level_key", keys=True, raw=False)
 ["newkey: myvalue", "myothersk: wow!"]
 ```
-[*See more about editing here.*](Documentation#storageedit)
+> [!TIP]
+> [*See more about editing here.*](Documentation#storageedit)
 
-**Deleting a subkey-value pair within the JSON file:**
+- **Deleting a subkey-value pair within the JSON file:**
 ```py
 >>> Storage.Delete.by_propkey("database.json", # file_path
                               "my_top_level_key", # top_level_key
@@ -108,9 +110,10 @@ Storage(top_lv_key="my_top_level_key", key_value_pairs=["mysubkey"="myvalue", "m
 >>> Storage.Load.values("database.json", "my_top_level_key", keys=True, raw=False)
 ["newkey: myvalue"]
 ```
-[*See more about deleting here.*](Documentation#storagedelete)
+> [!TIP]
+> [*See more about deleting here.*](Documentation#storagedelete)
 
-**Adding and subtracting two `Storage` instances:**
+- **Adding and subtracting two `Storage` instances:**
 ```py
 >>> # Adding instances combines the two instances, as long as the top level key is the same.
 >>> addStorage = Storage("combine", sk1="val1") + Storage("combine", sk2="val2")
@@ -121,8 +124,12 @@ Storage(top_lv_key="combine", key_value_pairs=["sk1"="val1", "sk2"="val2"])
 >>> print(addStorage)
 Storage(top_lv_key="combine", key_value_pairs=["sk1"="val1"])
 ```
-[*See more about special functions here.*](Documentation#special-methods)
+> [!TIP]
+> [*See more about special functions here.*](Documentation#special-methods)
 
-**All kms features are documented in the [documentation](Documentation).**
+<br>
+
+> [!TIP]
+>**All kms features are documented in the [documentation](Documentation).**
 
 ## Thanks for using kms! ❤
