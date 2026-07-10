@@ -15,7 +15,7 @@ Once upon a time, this was just a small project to solve a problem: the over-ste
 > Please do note that throughout this repository, the library `key-multivalue-storage` may also be referred to as its repo/package name (`key_multivalue_storage`) or its abbreviation (`kms`).
 
 ## Documentation
-- [****Documentation****](Documentation)
+- [**Documentation**](Documentation)
 - [`Storage`](Documentation#storage)
 - [Loading](Documentation#storageload)
 - [Editing](Documentation#storageedit)
@@ -127,9 +127,14 @@ Storage(top_lv_key="combine", key_value_pairs=["sk1"="val1"])
 > [!TIP]
 > [*See more about special functions here.*](Documentation#special-methods)
 
-<br>
+***
 
 > [!TIP]
 >**All kms features are documented in the [documentation](Documentation).**
 
+
+---
+
 ## Thanks for using kms! ❤
+
+<br><br><br><br><br><br>
