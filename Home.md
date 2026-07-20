@@ -1,6 +1,6 @@
 # Welcome to the key_multivalue_storage wiki!
 
-****JSON storage wrapper and editor.**** Created with love by Boss_1s.
+**JSON storage wrapper and editor.** Created with love by Boss_1s.
 
 Once upon a time, this was just a small project to solve a problem: the over-steep learning curve for [scratchattach](https://github.com/TimMcCool/scratchattach)'s database functionality. Now, I have decided to make it a library, something with humble beginnings with big hopes in its future.
 
