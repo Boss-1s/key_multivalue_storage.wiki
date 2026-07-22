@@ -37,6 +37,7 @@ kms will **NEVER** have the following features:
 #### kms-semver1.4 (2026/09/30):
 * Make certain functions accept a `Storage` object so that arithmetic/bitwise operators can be avoided
 * Make certain functions return `Storage` objects instead of `None`
+* New methods allowing for easy modification of `Storage` objects in `Edit` class instead of using operators
 * Partial logging.Logger support
 * Native scratchattach support
 * more...?
@@ -72,22 +73,26 @@ kms will **NEVER** have the following features:
 Storage.Delete.by_propkey(_,top_lv_key='key')
 ```
 * All warnings and exceptions will no longer be under `kms.Storage` but rather be under just `kms`.
+
 ```py
 import key_multivalue_storage as kms
 
 warnings.filterwarning(category=kms.Storage.DeleteWarning) # Old, will raise DeprecationWarning
 warnings.filterwarning(category=kms.DeleteWarning) # New, will work properly
 ```
+
 See all other new features in the [release notes](/Boss-1s/key_multivalue_storage/releases).
 
 
 ## `kms-semver2.0` (2027/08/17)
 **kms-semver2.0.0 is an upcoming, backwards-incompatible update planned for release on August 17th, 2027, exactly two years after the release of kms-v1.0.0/2026.08.17.** This update will bring many changes and features, including the ability to store and read JSON data with SQL querying, store data in YAML files, `MultiStorage` which makes nesting `Storage` in `Storage` easier and more Pythonic, and more. All of these features will be built up slowly in the kms-semver1.x releases leading up to this version.
+
 > [!Note]
 > These lists is incomplete. As time passes and the release gets closer, more things will be added in the lists below.
 
-> ![warning]
-> These are all planned features and projected (breaking) changes; they are not guaranteed to make it into the final release.
+> [!warning]
+> These are all planned features and projected (breaking) changes; they are not guaranteed to make it into the final
+> release.
 
 ### Breaking Changes
 - **Module name changes**: Import `kms` to use the library, and `kms.storage` for `Storage`.
