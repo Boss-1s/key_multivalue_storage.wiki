@@ -102,8 +102,44 @@ import key_multivalue_storage as kms
 from key_multivalue_storage import Storage
 # after v2.0.0
 import kms
-from kms.storage import Storage as s
+from kms.storage import Storage
 ```
 - **Rich library-like import style**: When importing classes, the format `kms.<module>` will be used.
 ### New Features
+
+#### `MultiStorage`
+`MultiStorage` will be a new class that takes the original `Storage` object a step further, **allowing for *key-multivalue pairs INSIDE a key-multivalue pair*!**
+
+The original Storage object only supported this:
+```json
+{
+    "key1": {
+        "subkey1": "val1",
+        "subkey2": "val2"
+    }
+}
+```
+To store another key-multivalue pair, you would've needed a `Storage` object passed in another's `**kwargs` argument to allow that, which would have been very messy.
+
+`MultiStorage` makes that easier by taking in an arbitrary number of Storage arguments and combining them behind-the-scenes to allow key-multivalue pairs in a key-multivalue pair.
+
+```py
+from kms.storage import MultiStorage
+# Currently, MultiStorage's usage is planned to look like this
+MultiStorage(top_lv_key, *storages, **kwargs)
+# When typing in this...
+MultiStorage("key1", Storage("subkey", subsubkey="val1", subsubkey2="val2"), subkey2="val3")
+```
+It would return a `MultiStorage` instance. You can then cast it to a `dict`, which would make it look like this:
+```json
+{
+   "key1": {
+        "subkey": {
+            "subsubkey": "val1",
+            "subsubkey2": "val2"
+        },
+        "subkey2": "val3"
+    }
+}
+```
 ### Important Changes
