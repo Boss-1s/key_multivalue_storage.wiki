@@ -104,7 +104,7 @@ from key_multivalue_storage import Storage
 import kms
 from kms.storage import Storage
 ```
-- **Rich library-like import style**: When importing classes, the format `kms.<module>` will be used.
+- **Explicit submodule import style**: When importing classes, the format `from kms.<module> import <class>` will be used.
 ### New Features
 
 #### `MultiStorage`
