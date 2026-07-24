@@ -29,7 +29,7 @@ Once upon a time, this was just a small project to solve a problem: the over-ste
 ## Contributor Resources
 - [**Structure of the library**]
 - [Contributor Guidelines](https://github.com/Boss-1s/key_multivalue_storage/blob/main/docs/CONTRIBUTING.md)
-- [Changelog](https://github.com/Boss-1s/key_multivalue_storage/commits/)
+- [Changelog](https://boss-1s.github.io/key_multivalue_storage/CHANGELOG)
 - [Development Help](Development)
 - [Roadmap](Roadmap)
 - [Issues](https://github.com/Boss-1s/key_multivalue_storage/issues)
