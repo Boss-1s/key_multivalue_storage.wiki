@@ -25,13 +25,13 @@ Once upon a time, this was just a small project to solve a problem: the over-ste
 - [Deleting](Documentation#storagedelete)
 ## Resources
 - [Examples](Examples)
-- [Versioning, Release, and Security](SECURITY)
+- [Versioning, Release, and Security](security)
 - [Info on kms-semver2.0](Roadmap#kms-semver20-20270817)
 - [PyPi Package Page](https://pypi.org/project/key-multivalue-storage/)
 
 ## Contributor Resources
 - [**Structure of the library**]
-- [Contributor Guidelines](CONTRIBUTING)
+- [Contributor Guidelines](contribution-guidelines)
 - [Changelog](CHANGELOG)
 - [Development Help](Development)
 - [Roadmap](Roadmap)
