@@ -66,7 +66,9 @@ Storage.auto_delete_self = True
 # Whether to automatically release the object
 # from memory after certain operations
 ```
+
 # Main Classes
+
 ## `Storage`
 The `Storage` class is the main class in this library, in which all operations revolve around. It is (so far) the only class in the library that can be instantiated.
 ### Parameters
@@ -77,22 +79,27 @@ The `Storage` class is the main class in this library, in which all operations r
 #### Special Methods
 ### Usage
 ### Other Info
+
 ## `Storage.Load`
 ### Methods
 ##### `Storage.Load.by_key(file_path: str, top_lv_key: Any)`
 ### Usage
 ### Other Info
 ## `Storage.Edit`
+
 ### Methods
 ### Usage
 ### Other Info
 ## `Storage.Delete`
+
 ### Methods
 ### Usage
 ### Other Info
+
 # Custom Warnings and Exceptions
 > [!warning]
 > In kms-semver1.3.0, these warnings and exceptions will no longer fall under `kms.Storage` but rather just `kms`.
+
 ## kms.Storage.DeleteWarning
 ## kms.Storage.AdditionFailureWarning
 ## kms.Storage.SubtractionFailureWarning
