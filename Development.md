@@ -18,7 +18,7 @@ git clone -b v1.3.0.20260724rc0 https://github.com/Boss-1s/key_multivalue_storag
 
 **Or, if you wish, you can fork this repo and create a codespace.**
 
-**`cd` into the created folder, create a .venv (if you haven't already) and install the hook:**
+`cd` into the created folder, create a .venv (if you haven't already) and install the hook:
 ```sh
 cd kms
 uv sync --dev
