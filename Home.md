@@ -26,6 +26,7 @@ Once upon a time, this was just a small project to solve a problem: the over-ste
 - [Loading](Documentation#storageload)
 - [Editing](Documentation#storageedit)
 - [Deleting](Documentation#storagedelete)
+
 ## Resources
 - [Examples](Examples)
 - [Versioning, Release, and Security](security)
