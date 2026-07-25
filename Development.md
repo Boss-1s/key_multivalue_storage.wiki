@@ -13,7 +13,7 @@ Nightly builds will **ALWAYS** be available for each branch.
 
 **Clone the repo:**
 ```sh
-git clone -b beta https://github.com/Boss-1s/key_multivalue_storage kms
+git clone -b v1.3.0.20260724rc0 https://github.com/Boss-1s/key_multivalue_storage kms
 ```
 
 **Or, if you wish, you can fork this repo and create a codespace.**
@@ -29,7 +29,7 @@ pre-commit install
 
 **Clone the repo**:
 ```sh
-git clone -b beta https://github.com/Boss-1s/key_multivalue_storage kms
+git clone -b v1.3.0.20260724rc0 https://github.com/Boss-1s/key_multivalue_storage kms
 ```
 
 **Or, if you wish, you can fork this repo and create a codespace.**
