@@ -1,13 +1,41 @@
 # Development
 
-[**Learn more about the versioning system**](security#official-versioning)
+**Before contributing to this library, it is crucial that you read the [contribution guidelines](https://boss-1s.github.io/key_multivalue_storage/contribution-guidelines), to ensure max preparation before contributing anything.**
 
-[**Learn about supported versions**](security#supported-versions)
+## Keywords
+
+There are several important vocabulary words you might want to tuck in your back pocket when contributing to kms.
+
+- **kms** - Abbreviation of this library, `key_multivalue_storage`. Also the recommended import alias.
+- **py** - Refers to Python.
+- **CI/CD** - **Continuous Integration and Continuous Deployment**. This is a development strategy where one automates the software development lifecycle, moving code from development to production securely and efficiently.
+- **`gh`** - Refers to Github.
+- **`semver`** - Short for 'Semantic Versioning'. [See more about `semver` here.](https://semver.org/)
+- **`calver`** - Short for 'Calendar Versioning'. [See more about `calver` here.](https://calver.org/)
+- **feat** - Short for 'feature'.
+- **CPython** - CircuitPython. This is the Python language we are all familiar with.
+- **`top_lv_key`** - Top level key. In kms, the top level key is the key in which all data is nested under (the '*Key*' in '*Key* to Multivalue Storage').
+- **`val`** - Value. In kms, this usually refers to the '*Multivalue*' in 'Key to *Multivalue* Storage'.
+- **`subkey`** or **`propkey`** - Subkey/Property Key. In kms, this is the key part of the key-value pair nested under a top level key (The key-value pair is the '*Multivalue*' in '*Key* to Multivalue Storage'.)
+- **`subval`** or **`propval`** - Sub-value/Property Value. In kms, this is the **value** part of the key-value pair nested under a top level key (The key-value pair is the '*Multivalue*' in '*Key* to Multivalue Storage'.)
+
+```jsonc
+{
+    "my_data": { // "my_data" is the top level key.
+        "foo": 10, // "foo" is the subkey here.
+        "bar": -10 // -10 is the sub-value here.
+    }
+}
+```
 
 ## Project Branches & Release Logic
 This repo has a couple branches. Each branch focuses on a specific minor version of kms. You can tell which minor version it focuses on by looking at the branch name. For example, the branch 'semver1.2.x' focuses on updates to `kms-semver1.2.x...`. Versions that have reached EOL will be named as `eol/semver...`. Legacy versions like `kms-v1.2/2026.01.04` will be named as `releases/v[PyPi Version]`. Otherwise, each branch will receive updates as usual. **The default branch will always be the branch with the latest stable minor version.**
 
 Nightly builds will **ALWAYS** be available for each branch.
+
+[**Learn more about the versioning system**](security#official-versioning)
+
+[**Learn about supported versions**](security#supported-versions)
 
 ## Installing the development pre-commit hook (kms-semver>=1.3.0a4)
 
@@ -54,11 +82,11 @@ Aside from running all tests, you can also pass arguments to run a specific test
 > [!note]
 > All of the arguments listed below are case-insensitive.
 
-- `a`/`all`
-- `general`
-- `meta`
-- `diff`
-- `help_shortcut`
+- [`a`/`all`](#aall)
+- [`general`](#general)
+- [`meta`](#meta)
+- [`diff`](#diff)
+- [`help_shortcut`](#help_shortcut)
 
 
 #### `a`/`all`
@@ -104,4 +132,23 @@ Passing the argument `help_shortcut` will run the following code snippet:
 import key_multivalue_storage as kms
 kms.help()
 ```
-No other tests will run. This test is a targeted test to ensure that the library's main `help()` method is visually correct by human determination. 
+No other tests will run. This test is a targeted test to ensure that the library's main `help()` method is visually correct by human determination.
+
+<!--
+#### `reset_env`
+
+**Syntax: `python test/ reset_env <SSH_USER> <SSH_EMAIL> <SSH_PRIVATE_KEY> [reconfig_ssh_key_clearall=false]`**
+**Example Usage: `python test/ reset_env foo example@example.com $SSH_PRIVATE_KEY true`**
+
+Passing the argument `reset_env` will run all automations within the directory `test/automation/.vscode_rebuild/`. As of `kms-semver1.3.0rc1`, this directory contains the following automations:
+
+- **reconfigure_ssh_key.sh**
+- **reinstall_extensions.py**
+
+This is especially useful when developing kms in VSCode, and you want the full and complete experience.
+
+Because `kms` requires signed commits, you must pass your SSH credentials to `reset_env`; otherwise, it will not run.
+
+> [!tip]
+> Using GPG? GPG key signing has not exactly been implemented yet. However, when it does, all you have to do is run `reset_env` and pass your GPG key credentials in place of the SSH key credentials.
+-->
