@@ -94,7 +94,8 @@ Aside from running all tests, you can also pass arguments to run a specific test
 - [`a`/`all`](#aall)
 - [`general`](#general)
 - [`meta`](#meta)
-- [`diff`](#diff)
+- [`exceptions`/`warnings`](#exceptionswarnings-new-in-kms-semver130a) **(New in `kms-semver1.3.0a`!)**
+- [`diff`](#diff-oldtag)
 - [`help_shortcut`](#help_shortcut)
 
 
@@ -118,6 +119,13 @@ Passing the argument `general` will **execute the test `test/test-general.py`**.
 **Syntax: `python test/ meta`**
 
 Passing the argument `meta` will **execute the test `test/test-meta.py`. No other tests will be run. This test is a targeted test designed to ensure the new `help()` functions work and that the new metaclasses are in order and working.
+
+#### `exceptions`/`warnings` (New in `kms-semver1.3.0a`)
+
+**Syntax: `python test/ exceptions`**
+* Alternate Syntax: `python test/ warnings`*
+
+Passing the argument `exceptions` or `warnings` will **execute the test `test/test-exceptions.py`. No other tests will be run. This test is a targeted test designed to ensure all exceptions and warnings exist, are working properly, and are exposed to the top level of the library.
 
 #### `diff <OLDTAG>`
 
