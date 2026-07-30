@@ -29,7 +29,7 @@ There are several important vocabulary words you might want to tuck in your back
 ```
 
 ## Project Branches & Release Logic
-This repo has a couple branches. Each branch focuses on a specific minor version of kms. You can tell which minor version it focuses on by looking at the branch name. For example, the branch 'semver1.2.x' focuses on updates to `kms-semver1.2.x...`. Versions that have reached EOL will be named as `eol/semver...`. Legacy versions like `kms-v1.2/2026.01.04` will be named as `releases/v[PyPi Version]`. Otherwise, each branch will receive updates as usual. **The default branch will always be the branch with the latest stable minor version.**
+This repo has a couple branches. Each branch focuses on a specific minor version of kms. You can tell which minor version it focuses on by looking at the branch name. For example, the branch 'semver1.2.x' focuses on updates to `kms-semver1.2.x...`. Versions that have reached EOL will be named as `eol/semver...`. Legacy versions like `kms-v1.2/2026.01.04` will be named as `releases/v[PyPi Version]`. Otherwise, each branch will receive updates as usual. **The default branch will always be the branch with the latest stable/release candidate minor version.**
 
 Nightly builds will **ALWAYS** be available for each branch.
 
@@ -150,5 +150,5 @@ This is especially useful when developing kms in VSCode, and you want the full a
 Because `kms` requires signed commits, you must pass your SSH credentials to `reset_env`; otherwise, it will not run.
 
 > [!tip]
-> Using GPG? GPG key signing has not exactly been implemented yet. However, when it does, all you have to do is run `reset_env` and pass your GPG key credentials in place of the SSH key credentials.
+> Using GPG? GPG key signing has not exactly been implemented into the development workspace yet. However, when it does, all you have to do is run `reset_env` and pass your GPG key credentials in place of the SSH key credentials.
 -->
