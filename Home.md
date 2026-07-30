@@ -56,8 +56,7 @@ You can also choose to download the development environment alongside the packag
 ```sh
 pip install -U key-multivalue-storage[dev]
 ```
-> [!IMPORTANT]
-> From kms-semver1.3 and onward, the development package will contain both Pylint and Griffe. Versions between kms-semver1.2.2/2026.05.06b and kms-semver1.3 will contain Pylint only.
+The development package contains both Pylint and Griffe.
 
 ## Basic Usage
 - **Create a Storage object to prepare the data to be stored:**
