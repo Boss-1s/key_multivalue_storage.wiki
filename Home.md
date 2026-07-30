@@ -4,7 +4,7 @@
 > If you are reading this from the wiki instead of the official docs page, please note that links here **will most likely not work**.
 
 > [!important]
-> `kms-v1.3.0/2026.07.29`, the first stable version of `kms-semver1.3.x`, will release soon! Please note the changes stated in the roadmap and changelog, and prepare accordingly. Thanks!
+> **`kms-v1.3.0/2026.07.30`, the first stable version of `kms-semver1.3.x`, is out!**
 
 **JSON storage wrapper and editor.** Created with love by Boss_1s.
 
