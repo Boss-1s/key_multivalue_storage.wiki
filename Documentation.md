@@ -12,15 +12,12 @@ Or, install it with uv:
 ```sh
 uv add key-multivalue-storage
 ```
-You can also install the `dev` extra. This extra provides Pylint on the side, allowing for easier development and testing.
+You can also install the `dev` extra. This extra provides Pylint and Griffe on the side, allowing for easier development and testing.
 ```sh
 pip install key-multivalue-storage[dev]
 ```
 > [!warning]
 > This extra is only available on versions later than kms-v1.2.2/2026.05.06b.
-
-> [!note]
-> From kms-semver1.3.0 onwards, this extra will also include `griffe` and `kms-testing`.
 
 > [!TIP]
 > No `pip` or `uv`? Install the wheel here:
@@ -71,35 +68,127 @@ Storage.auto_delete_self = True
 
 ## `Storage`
 The `Storage` class is the main class in this library, in which all operations revolve around. It is (so far) the only class in the library that can be instantiated.
+
 ### Parameters
-### Constants
+- `key: Any` - Represents the **top level key** of the Storage object. Recommended to be a string, however, it is type `Any` to allow for a broader range of choices.
+- `**kwargs: Any` - The keyword arguments that are converted into the instance variable `values`. It is, in technicality, a `dict[str, Any]`.
+
+> [!important]
+> These two parameters make the Storage object's type to be `dict[str, dict[str, Any]]`. However, since Storage does not (and won't) inhierit from `dict`, static type checkers get confused and say that `Storage` cannot be assignable to `dict[str, dict[str, Any]]`. See [#26](https://github.com/Boss-1s/key_multivalue_storage/issues/26) for more information.
+
+### Attributes
+
+#### Global Attributes
+
+> [!note]
+> Global attributes can be set at a global scale (i.e. `Storage.attribute = value`) and affect
+> all new instances of `Storage`.
+
+- `indent` -> indent size of JSON files.
+- `encode` -> whether or not to encode entries.
+- `auto_delete_self` -> whether or not an instance releases from memory automatically.
+
+#### Instance Attributes
+
+> [!note]
+> Instance attributes cannot be set unless an instance is created and assigned to a variable.
+
+- `instance_id` -> the specific identifier of a `Storage` instance. On creation of a new instance, it is automatically assigned as a `uuid.UUID` object.
+- `key` -> the top level key of a `Storage` instance. Set directly by the parameter `key`.
+- `values` -> the subkey-value pairs of a `Storage` instance. Set directly by the parameter `kwargs`.
+
 ### Methods
+
 #### Regular Methods
+
 ##### `Storage.store(file_path: str)`
+
 #### Special Methods
+
 ### Usage
+
 ### Other Info
 
 ## `Storage.Load`
+
 ### Methods
+
 ##### `Storage.Load.by_key(file_path: str, top_lv_key: Any)`
 ### Usage
+
 ### Other Info
+
 ## `Storage.Edit`
 
 ### Methods
+
 ### Usage
+
 ### Other Info
+
 ## `Storage.Delete`
 
 ### Methods
+
 ### Usage
+
 ### Other Info
 
-# Custom Warnings and Exceptions
-> [!warning]
-> In kms-semver1.3.0, these warnings and exceptions will no longer fall under `kms.Storage` but rather just `kms`.
 
-## kms.Storage.DeleteWarning
-## kms.Storage.AdditionFailureWarning
-## kms.Storage.SubtractionFailureWarning
+# Custom Warnings and Exceptions
+
+> [!warning]
+> From kms-semver1.3.0 onward, the usage of `kms.Storage.<warning or exception>` has been deprecated. Please use the format `kms.<warning or exception>` instead.
+
+## Warnings
+
+Custom warnings for `kms` are stored in the `utils.warnings` module.
+
+### `kms.DeleteWarning`
+
+**Inherits from:** `UserWarning`
+
+> Warns you about deleting all contents of a database file.
+
+### `kms.AdditionFailureWarning`
+
+**Inherits from:** `RuntimeWarning`
+
+> Warns you when attempting to add a Storage instance and a dictionary or list.
+
+### `kms.SubtractionFailureWarning`
+
+**Inherits from:** `RuntimeWarning`
+
+> Warns you when attempting to subtract a Storage instance by a dictionary, and vice versa.
+> 
+> Also applies to division, despite the name.
+
+### `kms.CastWarning`
+
+**Inherits from:** `UserWarning`
+
+> Warns you about attempting to pass a key argument as something other than a string.
+
+## Exceptions
+
+Custom exceptions for `kms` are stored in the `utils.exceptions` module.
+
+#### `kms.KeyNotFoundError`
+
+**Inherits from:** `KeyError`
+
+> Custom exception raised when a key is not found.
+
+**Example**: if attempting to search for a nonexistent key with
+`Storage.Load.by_key`, this would be raised.
+
+#### `kms.NoInstantiationError`
+
+**Inherits from:** `TypeError`
+
+> Custom exception raised when attempting to instantiate a
+non-instantiable class.
+
+**Example**: if attempting to instantiate a helper class like `Load`,
+this would be raised.
