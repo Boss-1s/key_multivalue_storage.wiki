@@ -13,7 +13,7 @@ There are several important vocabulary words you might want to tuck in your back
 - **`semver`** - Short for 'Semantic Versioning'. [See more about `semver` here.](https://semver.org/)
 - **`calver`** - Short for 'Calendar Versioning'. [See more about `calver` here.](https://calver.org/)
 - **feat** - Short for 'feature'.
-- **CPython** - CircuitPython. This is the Python language we are all familiar with.
+- **CPython** - Regular, trusty ol' Python. This is the Python language we are all familiar with.
 - **`top_lv_key`** - Top level key. In kms, the top level key is the key in which all data is nested under (the '*Key*' in '*Key* to Multivalue Storage').
 - **`val`** - Value. In kms, this usually refers to the '*Multivalue*' in 'Key to *Multivalue* Storage'.
 - **`subkey`** or **`propkey`** - Subkey/Property Key. In kms, this is the key part of the key-value pair nested under a top level key (The key-value pair is the '*Multivalue*' in '*Key* to Multivalue Storage'.)
