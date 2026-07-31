@@ -36,16 +36,16 @@ pip install key-multivalue-storage[dev]
 - Create a Storage object to prepare the data to be stored:
 ```py
 from key_multivalue_storage import Storage # note the module name!
-my-db = Storage("my_top_level_key", mysubkey="myvalue", myothersk="anotherval")
+my_db = Storage("my_top_level_key", mysubkey="myvalue", myothersk="anotherval")
 ```
 - To store the object, use `Storage.store()`.
 ```py
-my-db.store("database.json")
+my_db.store("database.json")
 ```
 - Load data from a JSON file back into a Storage object:
 ```py
-my-db = Storage.Load.by_key("my_top_level_key")
-print(my-db)
+my_db = Storage.Load.by_key("my_top_level_key")
+print(my_db)
 ```
 >Output:
 >```json
@@ -55,6 +55,7 @@ print(my-db)
 >        "myothersk": "anotherval"
 >    }
 >}
+>```
 - Change global settings:
 ```py
 Storage.indent = 4 #indent size of JSON files
@@ -65,6 +66,9 @@ Storage.auto_delete_self = True
 ```
 
 # Main Classes
+
+> [!note]
+> Note that each main class **has a help() method**, accessible via `<class>.help()`. These `help()` methods are simply docstring printers and hinters, so they will not be touched on in this documentation.
 
 ## `Storage`
 The `Storage` class is the main class in this library, in which all operations revolve around. It is (so far) the only class in the library that can be instantiated.
@@ -97,15 +101,87 @@ The `Storage` class is the main class in this library, in which all operations r
 - `key` -> the top level key of a `Storage` instance. Set directly by the parameter `key`.
 - `values` -> the subkey-value pairs of a `Storage` instance. Set directly by the parameter `kwargs`.
 
+### Example Usage
+
+```py
+from key_multivalue_storage import Storage
+
+# Prepare data to be stored by wrapping it in a Storage object
+simple_db = Storage("top_lv_key", subkey="value", foo="bar")
+
+# You can also unpack a dictionary for kwargs.
+my_dict: dict = {"foo": "bar", "subkey": "subval"}
+from_dict = Storage("from_dict", **my_dict)
+
+# There are also global attributes that we can change.
+# Changing them will affect future instances.
+Storage.indent = 4
+Storage.encode = True
+Storage.auto_delete_self = False
+
+# To grab an instance's attributes, just call it.
+print(simple_db.key) # Output: "top_lv_key"
+print(from_dict.values) # Output: "{'foo': 'bar', 'subkey': 'subval'}"
+```
+
 ### Methods
 
-#### Regular Methods
+#### `Storage.store()`
 
-##### `Storage.store(file_path: str)`
+```py
+def store(self,
+          file_path: str,
+          instant_delete: bool | None = None,
+          indent: int | None = None,
+          encode: bool | None = None
+         ) -> None:
+```
 
-#### Special Methods
+Stores a key-multivalue pair (a `Storage` instance) into a JSON file.
 
-### Usage
+This method must be run on a `Storage` instance for it to work properly.
+
+##### Parameters
+
+| Symbol | Type Hint | Default | Description |
+|----|----|----|----|
+|`file_path`|`str`||The path to the JSON file. If there is no file extension provided, ".json" will automatically be appended.|
+|`instant_delete`|`bool \| None`|`None`|Whether or not to delete the object from memory after storing. Useful in memory-limited applications. The default fallback for this if set to `None` is the instance attribute `self.auto_delete_self`.|
+|`indent`|`int \| None`|`None`|An integer representing the JSON file's indent. The default fallback for this if set to `None` is the instance attribute `self.indent`.|
+|`encode`|`bool \| None`|`None`|Whether or not to encode the data stored. Useful in applications requiring privacy. The default fallback for this if set to `None` is the instance attribute `self.encode`.|
+
+##### Output
+
+This method does not return anything.
+
+##### Examples
+
+> [!note]
+> Continuing from the above example...
+
+```py
+# Now that we have the data wrapped, we can store it!
+# Store data by appending `.store()` to the end of the Storage instance.
+simple_db.store("a_json_file.json", indent=4)
+
+# Setting the argument 'instant_delete' will delete the object after storage.
+# You can also change this globally by setting 'Storage.auto_delete_self' to 'True'.
+will_be_delete = Storage("foo", bar="val")
+will_be_delete.store("db.json", instant_delete=True)
+
+try:
+    will_be_delete # Will raise NameError
+except NameError:
+    pass
+
+# Setting 'encode' to 'True' will encode the VALUES to be stored.
+# Keys WILL NOT BE ENCODED.
+# The values are encoded with a simple character-matching system.
+# This may be refactored in the future.
+from_dict.store("a_json_file.json", encode=True) # You can store multiple objects in one file!
+```
+
+### Special Methods
 
 ### Other Info
 
@@ -113,7 +189,14 @@ The `Storage` class is the main class in this library, in which all operations r
 
 ### Methods
 
-##### `Storage.Load.by_key(file_path: str, top_lv_key: Any)`
+#### `Storage.Load.by_key(file_path: str, top_lv_key: Any)`
+
+#### `Storage.Load.by_key(file_path: str, top_lv_key: Any)`
+
+#### `Storage.Load.by_key(file_path: str, top_lv_key: Any)`
+
+#### `Storage.Load.by_key(file_path: str, top_lv_key: Any)`
+
 ### Usage
 
 ### Other Info
