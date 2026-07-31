@@ -145,10 +145,10 @@ This method must be run on a `Storage` instance for it to work properly.
 
 | Symbol | Type Hint | Default | Description |
 |----|----|----|----|
-|`file_path`|`str`||The path to the JSON file. If there is no file extension provided, ".json" will automatically be appended.|
-|`instant_delete`|`bool \| None`|`None`|Whether or not to delete the object from memory after storing. Useful in memory-limited applications. The default fallback for this if set to `None` is the instance attribute `self.auto_delete_self`.|
-|`indent`|`int \| None`|`None`|An integer representing the JSON file's indent. The default fallback for this if set to `None` is the instance attribute `self.indent`.|
-|`encode`|`bool \| None`|`None`|Whether or not to encode the data stored. Useful in applications requiring privacy. The default fallback for this if set to `None` is the instance attribute `self.encode`.|
+|`file_path`|`str`|Required|The path to the JSON file. If there is no file extension provided, ".json" will automatically be appended.|
+|`instant_delete`|`bool` or `None`|`None`|Whether or not to delete the object from memory after storing. Useful in memory-limited applications. The default fallback for this if set to `None` is the instance attribute `self.auto_delete_self`.|
+|`indent`|`int` or `None`|`None`|An integer representing the JSON file's indent. The default fallback for this if set to `None` is the instance attribute `self.indent`.|
+|`encode`|`bool` or `None`|`None`|Whether or not to encode the data stored. Useful in applications requiring privacy. The default fallback for this if set to `None` is the instance attribute `self.encode`.|
 
 ##### Output
 
@@ -160,6 +160,7 @@ This method does not return anything.
 > Continuing from the above example...
 
 ```py
+
 # Now that we have the data wrapped, we can store it!
 # Store data by appending `.store()` to the end of the Storage instance.
 simple_db.store("a_json_file.json", indent=4)
@@ -179,6 +180,7 @@ except NameError:
 # The values are encoded with a simple character-matching system.
 # This may be refactored in the future.
 from_dict.store("a_json_file.json", encode=True) # You can store multiple objects in one file!
+
 ```
 
 ### Special Methods
