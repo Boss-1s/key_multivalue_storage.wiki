@@ -73,7 +73,7 @@ Storage.auto_delete_self = True
 ## `Storage`
 The `Storage` class is the main class in this library, in which all operations revolve around. It is (so far) the only class in the library that can be instantiated.
 
-### Parameters
+### Arguments
 - `key: Any` - Represents the **top level key** of the Storage object. Recommended to be a string, however, it is type `Any` to allow for a broader range of choices.
 - `**kwargs: Any` - The keyword arguments that are converted into the instance variable `values`. It is, in technicality, a `dict[str, Any]`.
 
@@ -141,7 +141,7 @@ Stores a key-multivalue pair (a `Storage` instance) into a JSON file.
 
 This method must be run on a `Storage` instance for it to work properly.
 
-##### Parameters
+##### Arguments
 
 | Symbol | Type Hint | Default | Description |
 |----|----|----|----|
@@ -189,34 +189,144 @@ from_dict.store("a_json_file.json", encode=True) # You can store multiple object
 
 ### Methods
 
-#### `Storage.Load.by_key(file_path: str, top_lv_key: Any)`
+#### `Storage.Load.by_key()`
 
-#### `Storage.Load.by_key(file_path: str, top_lv_key: Any)`
+```py
+@classmethod
+def by_key(cls,
+           file_path: str,
+           key: Any,
+           raw: bool=False
+          ) -> Storage | None:
+```
 
-#### `Storage.Load.by_key(file_path: str, top_lv_key: Any)`
+Load a json file and find the key to extract
+a single key-multivalue pair and its values.
 
-#### `Storage.Load.by_key(file_path: str, top_lv_key: Any)`
+##### Arguments
 
-### Usage
+- `file_path: str`: The file path to load from.
+- `key: Any`: The key to search for in the loaded data.
+- `raw: bool=False`: Whether to return the raw data or decode it.
+
+##### Output
+
+- `Storage`: Returns a Storage object containing the loaded data if found.
+- `None`: Returns None if the key was not found or if there was an error.
+
+##### Example
+
+```py
+```
+
+#### `Storage.Load.by_index()`
+
+```py
+@classmethod
+def by_index(cls,
+             file_path: str,
+             index: int,
+             raw: bool=False
+            ) -> Storage | None:
+```
+
+Load a json file and find the index at which to
+extract a single key-multivalue pair and its values.
+
+Do note that this method bases the start index at 0.
+
+##### Arguments
+
+- `file_path: str`: The file path to load from.
+- `index: int`: The index to search by in the loaded data.
+- `raw: bool=False`: Whether to return the raw data or decode it.
+
+##### Returns
+
+- `Storage`: If sucessful, a Storage object will be returned with the loaded data.
+- `None`: Only returned on failure to load the file or if the index is out of bounds.
+
+##### Example
+
+```py
+```
+
+#### `Storage.Load.keys()`
+
+```py
+@classmethod
+def keys(cls,
+         file_path: str
+        ) -> list[str] | None:
+```
+
+Load a json file and returns the keys of that file.
+
+##### Arguments
+- `file_path: str`: The file path to load from.
+
+##### Returns
+- `list[str]`: A list containing strings of the top level keys in the loaded JSON file.
+- `None`: May return None on error or if no keys were found.
+
+##### Example
+
+```py
+```
+
+#### `Storage.Load.values()`
+
+```py
+@classmethod
+def values(cls,
+           file_path: str,
+           key: Any,
+           keys: bool=False,
+           raw: bool=True
+          ) -> list[str] | None:
+```
+
+Loads a json file and returns the values under the inputed key.
+
+Unlike other loading methods, this one returns the raw values by default.
+
+Keys can also be returned as a key-value pair if keys=True.
+
+##### Arguments
+- `file_path: str`: The file path to load from.
+- `key: Any`: The key to search for in the loaded data.
+- `keys: bool=False`: Whether to return the values as a list of key-value pairs or just the values.
+- `raw: bool=True`: Whether to return the raw data or decode it.
+
+##### Returns
+- `list[str]`: A list containing the values under the specified key in the loaded data. If `keys=True`, then the list will contain key-value pairs in the format "key: value".
+- `None`: Returns None if the key was not found or if there was an error.
+
+##### Example
+
+```py
+```
 
 ### Other Info
+
+- This class cannot be instantiated. Attempting to do so will raise [`kms.NoInstantiationError`](#kmsnoinstantiationerror).
+- Aside from `Storage`, this is the only class with [a] method(s) that return(s) a `Storage` object.
 
 ## `Storage.Edit`
 
 ### Methods
 
-### Usage
-
 ### Other Info
+
+- This class cannot be instantiated. Attempting to do so will raise [`kms.NoInstantiationError`](#kmsnoinstantiationerror).
 
 ## `Storage.Delete`
 
 ### Methods
 
-### Usage
-
 ### Other Info
 
+- This class cannot be instantiated. Attempting to do so will raise [`kms.NoInstantiationError`](#kmsnoinstantiationerror).
 
 # Custom Warnings and Exceptions
 
