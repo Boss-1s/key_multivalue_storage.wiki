@@ -15,25 +15,109 @@ kms will **NEVER** have the following features:
 * [**#14**](https://github.com/Boss-1s/key_multivalue_storage/issues/14) - _tests failing due to legacy Windows shell refusing `utf-8` encoding._ This is currently **planned to be fixed in kms-semver1.3.1**.
 * [**#26**](https://github.com/Boss-1s/key_multivalue_storage/issues/26) - _Storage not assignable to type `dict[str, dict[str, Any]]`._ This is currently **planned to be fixed in kms-semver1.3.1**.
 
-## Possible Future Features
-#### kms-semver1.4 (2026/09/30):
+## Full Roadmap
+
+> [!warning]
+> This roadmap has been completely rewritten to follow a five-to-six-month minor release cycle.
+
+<!--
+Roadmap format:
+
+#### kms-semver<semver>
+- **Projected Release Date: YYYY/MM/DD**
+- **Projected Alpha 0 Release Date: YYYY/MM/DD** (only for minor and major updates)
+
+*Stable Release tag: `<PyPi Version>`
+
+##### Features
+- List features here.
+
+##### Bug Fixes
+- List bug fixes here
+
+##### Graceful Deprecation cycle <semver>
+- List 'partial' breaking changes and deprecations here.
+-->
+
+### kms-semver1.3.1
+- **Projected Release Date: 2026/08/10**
+
+*Stable Release tag: `v1.3.1.20260810`*
+
+#### Features
+- [**#27**](https://github.com/Boss-1s/key_multivalue_storage/issues/27) - *Better ability to type-hint Storage*
+
+#### Bug Fixes
+* [**#14**](https://github.com/Boss-1s/key_multivalue_storage/issues/14) - _tests failing due to legacy Windows shell refusing `utf-8` encoding_
+* [**#26**](https://github.com/Boss-1s/key_multivalue_storage/issues/26) - _Storage not assignable to type `dict[str, dict[str, Any]]`_
+
+#### Graceful Deprecation cycle 1.3.1
+- **Deprecated format specifiers `.tuplef` and `.tuplet`.**
+
+---
+
+### kms-semver1.3.2
+- **Projected Release Date: End of August 2026 (Exact Date TBD)**
+
+*Stable Release tag: `v1.3.2.202608xx`*
+
+#### Features
+- [**#52**](https://github.com/Boss-1s/key_multivalue_storage/issues/52) - *`logging.Logger`*
+
+#### Bug Fixes
+* None for now...
+
+#### Graceful Deprecation cycle 1.3.2
+- None for now...
+
+---
+
+### kms-semver1.4.0
+- **Projected Stable Release Date: 2027/01/03**
+- **Projected Alpha 0 Release Date: 2027/10/12**
+
+*Stable Release tag: `v1.4.0.20260103`*
+
+#### Features
 * Make certain functions accept a `Storage` object so that arithmetic/bitwise operators can be avoided
 * Make certain functions return `Storage` objects instead of `None`
 * New methods allowing for easy modification of `Storage` objects in `Edit` class instead of using operators
-* Partial logging.Logger support
 * Native scratchattach support
-* more...?
 
-#### kms-semver1.5 (2027/01/29):
-* Complete logging.Logger support
-* Partial YAML parsing support for automation... (will talk more about this when it comes up)
+#### Bug Fixes
+* None for now...
+
+#### Graceful Deprecation cycle 1.4.0
+* None for now...
+
+---
+
+### kms-semver1.5.0
+- **Projected Stable Release Date: 2027/06/30**
+- **Projected Alpha 0 Release Date: 2027/03/31**
+
+*Stable Release tag: `v1.5.0.20270630`*
+
+#### Features
+* Multiple file format support (`.json`, `.yaml`, `.yml`)
+* YAML parsing and editing
 * Begin shift to 2.0
-* more...?
 
-#### kms-semver1.6 (2027/04/15):
+#### Bug Fixes
+* None for now...
+
+#### Graceful Deprecation cycle 1.5.0
+* None for now...
+
+---
+
+### kms-semver1.6.0
+
+No plans for kms-semver1.6.0 yet.
+<!--
 * Custom UUIDv7 library so that no fallback to UUIDv4 is necessary
 * Complete YAML parsing support for automation...
-* more...?
+* more...?-->
 
 <!--
 ## Breaking Changes in kms-semver1.4
@@ -41,20 +125,27 @@ kms will **NEVER** have the following features:
 > This list is actively being updated. You can see the changes by checking out the [PR](/Boss-1s/key_multivalue_storage/pull/4) or checking out the [`beta`](/Boss-1s/key_multivalue_storage/tree/semver1.3.x) branch.
 -->
 
-See all other new features in the [release notes](/Boss-1s/key_multivalue_storage/releases).
+---
 
+### `kms-semver2.0.0`
+- **Projected Stable Release Date: 2027/08/17**
+- **Projected Alpha 0 Release Date: 2027/06/14**
 
-## `kms-semver2.0` (2027/08/17)
-**kms-semver2.0.0 is an upcoming, backwards-incompatible update planned for release on August 17th, 2027, exactly two years after the release of kms-v1.0.0/2026.08.17.** This update will bring many changes and features, including the ability to store and read JSON data with SQL querying, store data in YAML files, `MultiStorage` which makes nesting `Storage` in `Storage` easier and more Pythonic, and more. All of these features will be built up slowly in the kms-semver1.x releases leading up to this version.
+*Stable Release tag: `v2.0.0.20270817`*
+
+**kms-semver2.0.0 is an upcoming, backwards-incompatible update planned for release on August 17th, 2027, exactly two years after the release of kms-v1.0.0/2026.08.17.**
+This update will bring many changes and features, including the ability to store and read JSON data with SQL querying, store data in YAML files, `MultiStorage` which makes nesting `Storage` in `Storage` easier and more Pythonic, and more. All of these features will be built up slowly in the kms-semver1.x releases leading up to this version.
 
 > [!Note]
 > These lists is incomplete. As time passes and the release gets closer, more things will be added in the lists below.
 
-> [!warning]
-> These are all planned features and projected (breaking) changes; they are not guaranteed to make it into the final
-> release.
+> [!important]
+> `kms-semver2.0.0` will be built off of a version of `kms-semver1.5.0`, though this may not matter because the library will have a complete rewrite.
 
-### Breaking Changes
+> [!warning]
+> These are all planned features and projected (breaking) changes; they are not guaranteed to make it into the final release.
+
+#### Breaking Changes
 - **Module name changes**: Import `kms` to use the library, and `kms.storage` for `Storage`.
 ```py
 # before v2.0.0
@@ -65,9 +156,9 @@ import kms
 from kms.storage import Storage
 ```
 - **Explicit submodule import style**: When importing classes, the format `from kms.<module> import <class>` will be used.
-### New Features
+#### New Features
 
-#### `MultiStorage`
+##### `MultiStorage`
 `MultiStorage` will be a new class that takes the original `Storage` object a step further, **allowing for *key-multivalue pairs INSIDE a key-multivalue pair*!**
 
 The original Storage object only supported this:
@@ -102,4 +193,7 @@ It would return a `MultiStorage` instance. You can then cast it to a `dict`, whi
     }
 }
 ```
-### Important Changes
+#### Important Changes
+None for now...
+
+See all other new features in the [release notes](/Boss-1s/key_multivalue_storage/releases).
