@@ -45,11 +45,11 @@ Roadmap format:
 *Stable Release tag: `v1.3.1.20260810`*
 
 #### Features
-- [**#27**](https://github.com/Boss-1s/key_multivalue_storage/issues/27) - *Better ability to type-hint Storage*
+- [**#27**](https://github.com/Boss-1s/key_multivalue_storage/issues/27) - *Better ability to type-hint Storage* ✅
 
 #### Bug Fixes
 * [**#14**](https://github.com/Boss-1s/key_multivalue_storage/issues/14) - _tests failing due to legacy Windows shell refusing `utf-8` encoding_
-* [**#26**](https://github.com/Boss-1s/key_multivalue_storage/issues/26) - _Storage not assignable to type `dict[str, dict[str, Any]]`_
+* [**#26**](https://github.com/Boss-1s/key_multivalue_storage/issues/26) - _Storage not assignable to type `dict[str, dict[str, Any]]`_ ✅
 
 #### Graceful Deprecation cycle 1.3.1
 - **Deprecated format specifiers `.tuplef` and `.tuplet`.**
