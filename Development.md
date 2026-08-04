@@ -94,9 +94,10 @@ Aside from running all tests, you can also pass arguments to run a specific test
 - [`a`/`all`](#aall)
 - [`general`](#general)
 - [`meta`](#meta)
-- [`exceptions`/`warnings`](#exceptionswarnings-new-in-kms-semver130a) **(New in `kms-semver1.3.0a`!)**
-- [`diff`](#diff-oldtag)
+- [`exceptions`/`warnings`](#exceptionswarnings)
+- [`diff`/`diff2`](#diff)
 - [`help_shortcut`](#help_shortcut)
+- [`reset_env`](#reset_env)
 
 
 #### `a`/`all`
@@ -120,22 +121,25 @@ Passing the argument `general` will **execute the test `test/test-general.py`**.
 
 Passing the argument `meta` will **execute the test `test/test-meta.py`. No other tests will be run. This test is a targeted test designed to ensure the new `help()` functions work and that the new metaclasses are in order and working.
 
-#### `exceptions`/`warnings` (New in `kms-semver1.3.0a`)
+#### `exceptions`/`warnings`
 
 **Syntax: `python test/ exceptions`**
 * Alternate Syntax: `python test/ warnings`*
 
 Passing the argument `exceptions` or `warnings` will **execute the test `test/test-exceptions.py`. No other tests will be run. This test is a targeted test designed to ensure all exceptions and warnings exist, are working properly, and are exposed to the top level of the library.
 
-#### `diff <OLDTAG>`
+#### `diff`
 
 > [!important]
 > This test requires a second argument.
 
 **Syntax: `python test/ diff <OLDTAG>`**
-**Example Usage: `python test/ diff my_version_tag`**
+*Alternate Syntax: `python test/ diff2 <OLDTAG> <NEWTAG>`
+**Example Usage: `python test/ diff my_version_tag` | `python test/diff2 "v1.0" "v2.0"`**
 
-Passing the argument `diff` will run the program `test/diff.py`. No other tests will be run. This program helps find breaking changes in your current working directory by comparing it against a Git tag, commit SHA, or branch, using Griffe. This Git tag/commit/branch must be passed as a second argument.<!--, or set to the environment variable `OLDTAG`.--> (See example usage above)
+Passing the argument `diff` will run the program `test/diff.py`. No other tests will be run. This program helps find breaking changes in your current working directory by comparing it against a Git tag, commit SHA, or branch, using Griffe. This Git tag/commit/branch must be passed as a second argument. (See example usage above)
+
+Passing `diff2` runs the same thing, except it does not compare against your working directory and you will have to provide a Git tag/commit/branch as the third argument.
 
 #### `help_shortcut`
 
@@ -151,21 +155,23 @@ kms.help()
 ```
 No other tests will run. This test is a targeted test to ensure that the library's main `help()` method is visually correct by human determination.
 
-<!--
 #### `reset_env`
 
 **Syntax: `python test/ reset_env <SSH_USER> <SSH_EMAIL> <SSH_PRIVATE_KEY> [reconfig_ssh_key_clearall=false]`**
-**Example Usage: `python test/ reset_env foo example@example.com $SSH_PRIVATE_KEY true`**
+**Example Usage: `python test/ reset_env foo example@example.com "$SSH_PRIVATE_KEY" true`**
 
 Passing the argument `reset_env` will run all automations within the directory `test/automation/.vscode_rebuild/`. As of `kms-semver1.3.0rc1`, this directory contains the following automations:
 
 - **reconfigure_ssh_key.sh**
 - **reinstall_extensions.py**
 
-This is especially useful when developing kms in VSCode, and you want the full and complete experience.
+This is especially useful when developing `kms` in VSCode, and you want the full and complete experience.
 
-Because `kms` requires signed commits, you must pass your SSH credentials to `reset_env`; otherwise, it will not run.
+> [!warning]
+> Surround your SSH key in double quotes to prevent parsing errors.
+
+> [!important]
+> Because `kms` requires signed commits, you must pass your SSH credentials to `reset_env`; otherwise, it will not run.
 
 > [!tip]
 > Using GPG? GPG key signing has not exactly been implemented into the development workspace yet. However, when it does, all you have to do is run `reset_env` and pass your GPG key credentials in place of the SSH key credentials.
--->
