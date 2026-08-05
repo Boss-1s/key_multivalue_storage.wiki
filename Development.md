@@ -124,6 +124,7 @@ Passing the argument `meta` will **execute the test `test/test-meta.py`. No othe
 #### `exceptions`/`warnings`
 
 **Syntax: `python test/ exceptions`**
+
 * Alternate Syntax: `python test/ warnings`*
 
 Passing the argument `exceptions` or `warnings` will **execute the test `test/test-exceptions.py`. No other tests will be run. This test is a targeted test designed to ensure all exceptions and warnings exist, are working properly, and are exposed to the top level of the library.
@@ -134,7 +135,9 @@ Passing the argument `exceptions` or `warnings` will **execute the test `test/te
 > This test requires a second argument.
 
 **Syntax: `python test/ diff <OLDTAG>`**
-*Alternate Syntax: `python test/ diff2 <OLDTAG> <NEWTAG>`
+
+*Alternate Syntax: `python test/ diff2 <OLDTAG> <NEWTAG>`*
+
 **Example Usage: `python test/ diff my_version_tag` | `python test/diff2 "v1.0" "v2.0"`**
 
 Passing the argument `diff` will run the program `test/diff.py`. No other tests will be run. This program helps find breaking changes in your current working directory by comparing it against a Git tag, commit SHA, or branch, using Griffe. This Git tag/commit/branch must be passed as a second argument. (See example usage above)
@@ -158,6 +161,7 @@ No other tests will run. This test is a targeted test to ensure that the library
 #### `reset_env`
 
 **Syntax: `python test/ reset_env <SSH_USER> <SSH_EMAIL> <SSH_PRIVATE_KEY> [reconfig_ssh_key_clearall=false]`**
+
 **Example Usage: `python test/ reset_env foo example@example.com "$SSH_PRIVATE_KEY" true`**
 
 Passing the argument `reset_env` will run all automations within the directory `test/automation/.vscode_rebuild/`. As of `kms-semver1.3.0rc1`, this directory contains the following automations:
