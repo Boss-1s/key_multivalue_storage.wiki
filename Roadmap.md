@@ -19,6 +19,7 @@ kms will **NEVER** have the following features:
 * [**#14**](https://github.com/Boss-1s/key_multivalue_storage/issues/14) - _tests failing due to legacy Windows shell refusing `utf-8` encoding._ This is currently **planned to be fixed in kms-semver1.3.1**.
 * [**#26**](https://github.com/Boss-1s/key_multivalue_storage/issues/26) - _Storage not assignable to type `dict[str, dict[str, Any]]`._ This is currently **planned to be fixed in kms-semver1.3.1**.
 * [**#67**](https://github.com/Boss-1s/key_multivalue_storage/issues/67) - _bug: cannot cast `Storage` to `dict`._ This is currently **planned to be fixed in kms-semver1.3.1**.
+* [**#68**](https://github.com/Boss-1s/key_multivalue_storage/issues/68) - _bug: `del self` does not work._ This is currently **planned to be fixed in kms-semver1.3.2**.
 
 ## Full Roadmap
 
@@ -51,11 +52,28 @@ Roadmap format:
 
 #### Features
 - [**#27**](https://github.com/Boss-1s/key_multivalue_storage/issues/27) - *Better ability to type-hint Storage* ✅
+- **New method: `Storage.to_dict()`**
+```py
+def to_dict(self) -> dict[str, dict[str, Any]]:
+    """
+    Converts a Storage instance into a dictionary.
+
+    ## Arguments
+    No arguments.
+
+    ## Returns
+    - `dict[str, dict[str, Any]]`: the original instance in dict form.
+
+    ## Notes
+    This method exists only as a backup to casting a `Storage` instance directly to a `dict`
+    with `dict(Storage)`.
+    """
+```
+- **New `__getitem__`:** By passing the top level key in bracket notation (`Storage("key", foo="bar")['key']`), `self.values` will be returned.
 
 #### Bug Fixes
 * [**#14**](https://github.com/Boss-1s/key_multivalue_storage/issues/14) - _tests failing due to legacy Windows shell refusing `utf-8` encoding_ ✅
 * [**#26**](https://github.com/Boss-1s/key_multivalue_storage/issues/26) - _Storage not assignable to type `dict[str, dict[str, Any]]`_ ✅
-* [**#58**](https://github.com/Boss-1s/key_multivalue_storage/issues/58) - _Not enough test coverage_
 * [**#67**](https://github.com/Boss-1s/key_multivalue_storage/issues/67) - _cannot cast `Storage` to `dict`_
 
 #### Graceful Deprecation cycle 1.3.1
@@ -72,7 +90,8 @@ Roadmap format:
 - [**#52**](https://github.com/Boss-1s/key_multivalue_storage/issues/52) - *`logging.Logger`*
 
 #### Bug Fixes
-* None for now...
+* [**#58**](https://github.com/Boss-1s/key_multivalue_storage/issues/58) - _Not enough test coverage_
+* [**#68**](https://github.com/Boss-1s/key_multivalue_storage/issues/68) - _bug: `del self` does not work_
 
 #### Graceful Deprecation cycle 1.3.2
 - None for now...
