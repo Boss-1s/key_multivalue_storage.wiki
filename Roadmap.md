@@ -12,8 +12,13 @@ kms will **NEVER** have the following features:
 * The reliance on other libraries that function similar to kms
 
 ## Known Bugs
+
+> [!note]
+> Only bugs relating to the library directly are here. Other issues relating to docs, tests, etc. are not included. For all the issues, [click here.](https://github.com/boss-1s/key_multivalue_storage/issues)
+
 * [**#14**](https://github.com/Boss-1s/key_multivalue_storage/issues/14) - _tests failing due to legacy Windows shell refusing `utf-8` encoding._ This is currently **planned to be fixed in kms-semver1.3.1**.
 * [**#26**](https://github.com/Boss-1s/key_multivalue_storage/issues/26) - _Storage not assignable to type `dict[str, dict[str, Any]]`._ This is currently **planned to be fixed in kms-semver1.3.1**.
+* [**#67**](https://github.com/Boss-1s/key_multivalue_storage/issues/67) - _bug: cannot cast `Storage` to `dict`._ This is currently **planned to be fixed in kms-semver1.3.1**.
 
 ## Full Roadmap
 
@@ -48,8 +53,10 @@ Roadmap format:
 - [**#27**](https://github.com/Boss-1s/key_multivalue_storage/issues/27) - *Better ability to type-hint Storage* ✅
 
 #### Bug Fixes
-* [**#14**](https://github.com/Boss-1s/key_multivalue_storage/issues/14) - _tests failing due to legacy Windows shell refusing `utf-8` encoding_
+* [**#14**](https://github.com/Boss-1s/key_multivalue_storage/issues/14) - _tests failing due to legacy Windows shell refusing `utf-8` encoding_ ✅
 * [**#26**](https://github.com/Boss-1s/key_multivalue_storage/issues/26) - _Storage not assignable to type `dict[str, dict[str, Any]]`_ ✅
+* [**#58**](https://github.com/Boss-1s/key_multivalue_storage/issues/58) - _Not enough test coverage_
+* [**#67**](https://github.com/Boss-1s/key_multivalue_storage/issues/67) - _cannot cast `Storage` to `dict`_
 
 #### Graceful Deprecation cycle 1.3.1
 - **Deprecated format specifiers `.tuplef` and `.tuplet`.**
@@ -57,9 +64,9 @@ Roadmap format:
 ---
 
 ### kms-semver1.3.2
-- **Projected Release Date: End of August 2026 (Exact Date TBD)**
+- **Projected Release Date: Beginning of September 2026 (Exact Date TBD)**
 
-*Stable Release tag: `v1.3.2.202608xx`*
+*Stable Release tag: `v1.3.2.202609xx`*
 
 #### Features
 - [**#52**](https://github.com/Boss-1s/key_multivalue_storage/issues/52) - *`logging.Logger`*
@@ -193,7 +200,27 @@ It would return a `MultiStorage` instance. You can then cast it to a `dict`, whi
     }
 }
 ```
+
 #### Important Changes
-None for now...
+
+- **Lots of methods will be getting complete refactors.** What I mean is that for some methods, their arguments will no longer be positional, **meaning you must type out the whole argument name and equals to set it.** One planned method that will have this change is `Delete.all()`.
+```py
+class Delete(metaclass=meta._DeleteMeta):
+    ...
+    # Old method signature
+    def all(file_path: str, warn: bool=True) -> None: ...
+
+# This meant you could call the arguments by position as well.
+Delete.all("my_file.json", False)
+```
+```py
+class Delete(metaclass=meta._DeleteMeta):
+    ...
+    # New method signature
+    def all(file_path: str, *, warn: bool=True) -> None: ...
+
+# In kms-semver2.0, you **have** to type `warn=` for this to work.
+Delete.all("my_file.json", warn=False)
+```
 
 See all other new features in the [release notes](/Boss-1s/key_multivalue_storage/releases).
