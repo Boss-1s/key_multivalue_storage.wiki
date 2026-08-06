@@ -223,6 +223,7 @@ It would return a `MultiStorage` instance. You can then cast it to a `dict`, whi
 #### Important Changes
 
 - **Lots of methods will be getting complete refactors.** What I mean is that for some methods, their arguments will no longer be positional, **meaning you must type out the whole argument name and equals to set it.** One planned method that will have this change is `Delete.all()`.
+
 ```py
 class Delete(metaclass=meta._DeleteMeta):
     ...
@@ -232,6 +233,7 @@ class Delete(metaclass=meta._DeleteMeta):
 # This meant you could call the arguments by position as well.
 Delete.all("my_file.json", False)
 ```
+
 ```py
 class Delete(metaclass=meta._DeleteMeta):
     ...
