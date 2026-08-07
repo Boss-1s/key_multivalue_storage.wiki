@@ -80,6 +80,7 @@ def to_dict(self) -> dict[str, dict[str, Any]]:
 
 #### Graceful Deprecation cycle 1.3.1
 - **Deprecated format specifiers `.tuplef` and `.tuplet`.**
+- Attribute `auto_delete_self` and argument `instant_delete` of `Storage.store()` has been deprecated.
 
 ---
 
