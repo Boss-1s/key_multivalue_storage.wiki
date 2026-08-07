@@ -19,7 +19,7 @@ kms will **NEVER** have the following features:
 * [**#14**](https://github.com/Boss-1s/key_multivalue_storage/issues/14) - _tests failing due to legacy Windows shell refusing `utf-8` encoding._ This is currently **planned to be fixed in kms-semver1.3.1**.
 * [**#26**](https://github.com/Boss-1s/key_multivalue_storage/issues/26) - _Storage not assignable to type `dict[str, dict[str, Any]]`._ This is currently **planned to be fixed in kms-semver1.3.1**.
 * [**#67**](https://github.com/Boss-1s/key_multivalue_storage/issues/67) - _bug: cannot cast `Storage` to `dict`._ This is currently **planned to be fixed in kms-semver1.3.1**.
-* [**#68**](https://github.com/Boss-1s/key_multivalue_storage/issues/68) - _bug: `del self` does not work._ This is currently **planned to be fixed in kms-semver1.3.2**.
+* [**#68**](https://github.com/Boss-1s/key_multivalue_storage/issues/68) - _bug: `del self` does not work._ This is currently **planned to be fixed in kms-semver1.3.1**.
 
 ## Full Roadmap
 
@@ -46,9 +46,9 @@ Roadmap format:
 -->
 
 ### kms-semver1.3.1
-- **Projected Release Date: 2026/08/10**
+- **Projected Release Date: **~~2026/08/10~~** 2026/08/12**
 
-*Stable Release tag: `v1.3.1.20260810`*
+*Stable Release tag: *~~`v1.3.1.20260810`~~* `v1.3.1.20260812`*
 
 #### Features
 - [**#27**](https://github.com/Boss-1s/key_multivalue_storage/issues/27) - *Better ability to type-hint Storage* ✅
@@ -69,12 +69,14 @@ def to_dict(self) -> dict[str, dict[str, Any]]:
     with `dict(Storage)`.
     """
 ```
-- **New `__getitem__`:** By passing the top level key in bracket notation (`Storage("key", foo="bar")['key']`), `self.values` will be returned.
+- **New `__getitem__` branch:** By passing the top level key in bracket notation (`Storage("key", foo="bar")['key']`), `self.values` will be returned.
 
 #### Bug Fixes
 * [**#14**](https://github.com/Boss-1s/key_multivalue_storage/issues/14) - _tests failing due to legacy Windows shell refusing `utf-8` encoding_ ✅
 * [**#26**](https://github.com/Boss-1s/key_multivalue_storage/issues/26) - _Storage not assignable to type `dict[str, dict[str, Any]]`_ ✅
-* [**#67**](https://github.com/Boss-1s/key_multivalue_storage/issues/67) - _cannot cast `Storage` to `dict`_
+* [**#58**](https://github.com/Boss-1s/key_multivalue_storage/issues/58) - _Not enough test coverage_
+* [**#67**](https://github.com/Boss-1s/key_multivalue_storage/issues/67) - _cannot cast `Storage` to `dict`_ ✅
+* [**#68**](https://github.com/Boss-1s/key_multivalue_storage/issues/68) - _bug: `del self` does not work_
 
 #### Graceful Deprecation cycle 1.3.1
 - **Deprecated format specifiers `.tuplef` and `.tuplet`.**
@@ -90,8 +92,7 @@ def to_dict(self) -> dict[str, dict[str, Any]]:
 - [**#52**](https://github.com/Boss-1s/key_multivalue_storage/issues/52) - *`logging.Logger`*
 
 #### Bug Fixes
-* [**#58**](https://github.com/Boss-1s/key_multivalue_storage/issues/58) - _Not enough test coverage_
-* [**#68**](https://github.com/Boss-1s/key_multivalue_storage/issues/68) - _bug: `del self` does not work_
+None for now...
 
 #### Graceful Deprecation cycle 1.3.2
 - None for now...
