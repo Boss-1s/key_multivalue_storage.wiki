@@ -174,7 +174,9 @@ This update will bring many changes and features, including the ability to store
 > These are all planned features and projected (breaking) changes; they are not guaranteed to make it into the final release.
 
 #### Breaking Changes
+
 - **Module name changes**: Import `kms` to use the library, and `kms.storage` for `Storage`.
+
 ```py
 # before v2.0.0
 import key_multivalue_storage as kms
@@ -183,7 +185,11 @@ from key_multivalue_storage import Storage
 import kms
 from kms.storage import Storage
 ```
+
 - **Explicit submodule import style**: When importing classes, the format `from kms.<module> import <class>` will be used.
+
+- **Implementation of `__slots__`**: By implementing `__slots__`, `kms` can be more lightweight and reduce memory footprints in especially MASSIVE `Storage` instances.
+
 #### New Features
 
 ##### `MultiStorage`
@@ -224,7 +230,7 @@ It would return a `MultiStorage` instance. You can then cast it to a `dict`, whi
 
 #### Important Changes
 
-- **Lots of methods will be getting complete refactors.** What I mean is that for some methods, their arguments will no longer be positional, **meaning you must type out the whole argument name and equals to set it.** One planned method that will have this change is `Delete.all()`.
+- **Lots of methods will be getting complete refactors.** What I mean is that for some methods, their arguments will no longer be positional-based, **meaning you must type out the whole argument name and equals to set it.** One planned method that will have this change is `Delete.all()`.
 
 ```py
 class Delete(metaclass=meta._DeleteMeta):
