@@ -71,6 +71,7 @@ def to_dict(self) -> dict[str, dict[str, Any]]:
     """
 ```
 - **New `__getitem__` branch:** By passing the top level key in bracket notation (`Storage("key", foo="bar")['key']`), `self.values` will be returned.
+- [**#75**](https://github.com/Boss-1s/key_multivalue_storage/issues/75) - *`__iadd__` for `Storage`*
 
 #### Bug Fixes
 * [**#14**](https://github.com/Boss-1s/key_multivalue_storage/issues/14) - _tests failing due to legacy Windows shell refusing `utf-8` encoding_ ✅
