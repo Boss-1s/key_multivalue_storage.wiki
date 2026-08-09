@@ -20,6 +20,7 @@ kms will **NEVER** have the following features:
 * [**#26**](https://github.com/Boss-1s/key_multivalue_storage/issues/26) - _Storage not assignable to type `dict[str, dict[str, Any]]`._ This is currently **planned to be fixed in kms-semver1.3.1**.
 * [**#67**](https://github.com/Boss-1s/key_multivalue_storage/issues/67) - _bug: cannot cast `Storage` to `dict`._ This is currently **planned to be fixed in kms-semver1.3.1**.
 * [**#68**](https://github.com/Boss-1s/key_multivalue_storage/issues/68) - _bug: `del self` does not work._ This is currently **planned to be fixed in kms-semver1.3.1**.
+* [**#76**](https://github.com/Boss-1s/key_multivalue_storage/issues/76) - _bug: `__add__` updates self._ This is currently **planned to be fixed in kms-semver1.3.1**.
 
 ## Full Roadmap
 
@@ -76,7 +77,8 @@ def to_dict(self) -> dict[str, dict[str, Any]]:
 * [**#26**](https://github.com/Boss-1s/key_multivalue_storage/issues/26) - _Storage not assignable to type `dict[str, dict[str, Any]]`_ ✅
 * [**#58**](https://github.com/Boss-1s/key_multivalue_storage/issues/58) - _Not enough test coverage_
 * [**#67**](https://github.com/Boss-1s/key_multivalue_storage/issues/67) - _cannot cast `Storage` to `dict`_ ✅
-* [**#68**](https://github.com/Boss-1s/key_multivalue_storage/issues/68) - _bug: `del self` does not work_
+* [**#68**](https://github.com/Boss-1s/key_multivalue_storage/issues/68) - _bug: `del self` does not work_ ✅
+* [**#76**](https://github.com/Boss-1s/key_multivalue_storage/issues/76) - _bug: `__add__` updates self_
 
 #### Graceful Deprecation cycle 1.3.1
 - **Deprecated format specifiers `.tuplef` and `.tuplet`.**
@@ -230,7 +232,9 @@ It would return a `MultiStorage` instance. You can then cast it to a `dict`, whi
 
 #### Important Changes
 
-- **Lots of methods will be getting complete refactors.** What I mean is that for some methods, their arguments will no longer be positional-based, **meaning you must type out the whole argument name and equals to set it.** One planned method that will have this change is `Delete.all()`.
+##### Method Refactorization
+
+**Lots of methods will be getting complete refactors.** What I mean is that for some methods, their arguments will no longer be positional-based, **meaning you must type out the whole argument name and equals to set it.** One planned method that will have this change is `Delete.all()`.
 
 ```py
 class Delete(metaclass=meta._DeleteMeta):
@@ -251,5 +255,9 @@ class Delete(metaclass=meta._DeleteMeta):
 # In kms-semver2.0, you **have** to type `warn=` for this to work.
 Delete.all("my_file.json", warn=False)
 ```
+
+Another, proposed by [**#74**](https://github.com/Boss-1s/key_multivalue_storage/issues/74), has nothing to do with arguments, but with the underlying logic of the method itself. Instead of returning `self.values` when using the `with` keyword, we would instead return the whole `Storage` object - effectively replacing the deprecated `auto_delete_self` attribute and `Storage.store(instant_delete: bool)` argument.
+
+These types of refactorizations - whether it's argument positioning, logic, or just a tweak of a variable name - will prove how each change makes kms more and more **memory-efficient** and **lightweight**.
 
 See all other new features in the [release notes](/Boss-1s/key_multivalue_storage/releases).
