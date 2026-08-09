@@ -52,6 +52,7 @@ Roadmap format:
 *Stable Release tag: *~~`v1.3.1.20260810`~~* `v1.3.1.20260812`*
 
 #### Features
+
 - [**#27**](https://github.com/Boss-1s/key_multivalue_storage/issues/27) - *Better ability to type-hint Storage* ✅
 - **New method: `Storage.to_dict()`**
 ```py
@@ -71,9 +72,9 @@ def to_dict(self) -> dict[str, dict[str, Any]]:
     """
 ```
 - **New `__getitem__` branch:** By passing the top level key in bracket notation (`Storage("key", foo="bar")['key']`), `self.values` will be returned.
-- [**#75**](https://github.com/Boss-1s/key_multivalue_storage/issues/75) - *`__iadd__` for `Storage`*
 
 #### Bug Fixes
+
 * [**#14**](https://github.com/Boss-1s/key_multivalue_storage/issues/14) - _tests failing due to legacy Windows shell refusing `utf-8` encoding_ ✅
 * [**#26**](https://github.com/Boss-1s/key_multivalue_storage/issues/26) - _Storage not assignable to type `dict[str, dict[str, Any]]`_ ✅
 * [**#58**](https://github.com/Boss-1s/key_multivalue_storage/issues/58) - _Not enough test coverage_
@@ -82,6 +83,7 @@ def to_dict(self) -> dict[str, dict[str, Any]]:
 * [**#76**](https://github.com/Boss-1s/key_multivalue_storage/issues/76) - _bug: `__add__` updates self_
 
 #### Graceful Deprecation cycle 1.3.1
+
 - **Deprecated format specifiers `.tuplef` and `.tuplet`.**
 - Attribute `auto_delete_self` and argument `instant_delete` of `Storage.store()` has been deprecated.
 
@@ -93,12 +95,16 @@ def to_dict(self) -> dict[str, dict[str, Any]]:
 *Stable Release tag: `v1.3.2.202609xx`*
 
 #### Features
+
 - [**#52**](https://github.com/Boss-1s/key_multivalue_storage/issues/52) - *`logging.Logger`*
+- [**#75**](https://github.com/Boss-1s/key_multivalue_storage/issues/75) - *`__iadd__` for `Storage`*
 
 #### Bug Fixes
+
 None for now...
 
 #### Graceful Deprecation cycle 1.3.2
+
 - None for now...
 
 ---
