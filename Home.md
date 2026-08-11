@@ -61,11 +61,11 @@ The development package contains both Pylint and Griffe.
 - **Create a Storage object to prepare the data to be stored:**
 ```py
 from key_multivalue_storage import Storage # note the module name!
-my-db = Storage("my_top_level_key", mysubkey="myvalue", myothersk="anotherval")
+my_db = Storage("my_top_level_key", mysubkey="myvalue", myothersk="anotherval")
 ```
 - To store the object, use `Storage.store()`.
 ```py
-my-db.store("database.json")
+my_db.store("database.json")
 ```
 - You can change certain global settings for each `Storage` instance.
 ```py
