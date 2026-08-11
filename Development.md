@@ -42,6 +42,17 @@ This repo has a couple branches. Each branch focuses on a specific minor version
 
 Nightly builds will **ALWAYS** be available for each branch.
 
+### PR Rules
+
+When creating a pull request against a head branch in kms, there are a few rules that must be followed, or the PR may be rejected.
+
+- **All AI usage must be disclosed.** This is also stated clearly in the Contribution Guidelines - if your code smells of AI, and there is no disclosure about it, your PR will be *manually rejected and **closed**.*
+- **Always link to an issue.** It is important to always link your PRs to an issue. If you attempt to create a PR without linking to an issue, it will be automatically rejected and closed. *To ensure it stays open, create an issue first, then link your PR back to the newly created issue with development keywords.*
+- **Follow branch naming conventions.** To ensure formality in this repo's environment, I kindly ask that branches be named by the following convention: `[Conventional Commit Category]/[Head Branch]/[Issue Number]`. For example, `fix/semver1.3.x/80`. This way, anyone can know the type of PR, the HEAD, and the issue it links to - just by reading the branch name.
+
+> [!caution]
+> If a PR is not assigned a priority or does not have a `Needs Triage` tag, **that PR has not been reviewed and/or was forced reopened.** Do *not* trust, download, install, or test these PRs; let the maintainers handle them.
+
 [**Learn more about the versioning system**](security#official-versioning)
 
 [**Learn about supported versions**](security#supported-versions)
