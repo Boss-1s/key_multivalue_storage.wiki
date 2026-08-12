@@ -42,6 +42,21 @@ This repo has a couple branches. Each branch focuses on a specific minor version
 
 Nightly builds will **ALWAYS** be available for each branch.
 
+### Release Cycles
+
+*Related: [Releases](https://boss-1s.github.io/key_multivalue_storage/security#releases)*
+
+#### Minor Patches
+Minor patches are never scheduled. They are only released when a fatal bug is in need of attention and cannot wait until the next major patch.
+
+### Major Patches
+
+Starting from `kms-semver1.3.0`, **major patches will occur every 5~6 _weeks_.** This, of course, is subject to change, and may be temporarily altered to sync up with other real-life schedules, as in the case of `kms-semver1.3.1` being released **two weeks after `kms-semver1.3.0`** but `kms-semver1.3.2` being released ***eight weeks* after `kms-semver1.3.1`**.
+
+### Minor Updates
+
+Starting from `kms-semver1.3.1`, **minor updates will occur every 5~6 _months_.** Like major patches, this is subject to, what is usually, a temporary change. Each minor update has its own branch, starting from the `kms-semver1.2.x` series (which starts at update `kms-semver1.2.2/2026.05.06b`), which is housed on the branch `semver1.2.x`. Currently, **the default branch is the curent stable series's branch**; however, I may change it so that the _development version_ gets the title of 'default branch'.
+
 ### PR Rules
 
 When creating a pull request against a head branch in kms, there are a few rules that must be followed, or the PR may be rejected.
