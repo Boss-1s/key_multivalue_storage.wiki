@@ -46,53 +46,10 @@ Roadmap format:
 - List 'partial' breaking changes and deprecations here.
 -->
 
-### kms-semver1.3.1
-- **Projected Release Date: **~~2026/08/10~~** 2026/08/12**
-
-*Stable Release tag: *~~`v1.3.1.20260810`~~* `v1.3.1.20260812`*
-
-#### Features
-
-- [**#27**](https://github.com/Boss-1s/key_multivalue_storage/issues/27) - *Better ability to type-hint Storage* ✅
-- **New method: `Storage.to_dict()`**
-```py
-def to_dict(self) -> dict[str, dict[str, Any]]:
-    """
-    Converts a Storage instance into a dictionary.
-
-    ## Arguments
-    No arguments.
-
-    ## Returns
-    - `dict[str, dict[str, Any]]`: the original instance in dict form.
-
-    ## Notes
-    This method exists only as a backup to casting a `Storage` instance directly to a `dict`
-    with `dict(Storage)`.
-    """
-```
-- **New `__getitem__` branch:** By passing the top level key in bracket notation (`Storage("key", foo="bar")['key']`), `self.values` will be returned.
-
-#### Bug Fixes
-
-* [**#14**](https://github.com/Boss-1s/key_multivalue_storage/issues/14) - _tests failing due to legacy Windows shell refusing `utf-8` encoding_ ✅
-* [**#26**](https://github.com/Boss-1s/key_multivalue_storage/issues/26) - _Storage not assignable to type `dict[str, dict[str, Any]]`_ ✅
-* [**#58**](https://github.com/Boss-1s/key_multivalue_storage/issues/58) - _Not enough test coverage_
-* [**#67**](https://github.com/Boss-1s/key_multivalue_storage/issues/67) - _cannot cast `Storage` to `dict`_ ✅
-* [**#68**](https://github.com/Boss-1s/key_multivalue_storage/issues/68) - _bug: `del self` does not work_ ✅
-* [**#76**](https://github.com/Boss-1s/key_multivalue_storage/issues/76) - _bug: `__add__` updates self_
-
-#### Graceful Deprecation cycle 1.3.1
-
-- **Deprecated format specifiers `.tuplef` and `.tuplet`.**
-- Attribute `auto_delete_self` and argument `instant_delete` of `Storage.store()` has been deprecated.
-
----
-
 ### kms-semver1.3.2
-- **Projected Release Date: Beginning of September 2026 (Exact Date TBD)**
+- **Projected Release Date: 2026/9/30**
 
-*Stable Release tag: `v1.3.2.202609xx`*
+*Stable Release tag: `v1.3.2.20260930`*
 
 #### Features
 
@@ -111,7 +68,7 @@ None for now...
 
 ### kms-semver1.4.0
 - **Projected Stable Release Date: 2027/01/03**
-- **Projected Alpha 0 Release Date: 2027/10/12**
+- **Projected Alpha 0 Release Date: 2026/10/12**
 
 *Stable Release tag: `v1.4.0.20260103`*
 
