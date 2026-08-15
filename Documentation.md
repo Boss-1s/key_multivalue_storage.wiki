@@ -65,6 +65,27 @@ Storage.auto_delete_self = True
 # from memory after certain operations
 ```
 
+# Structure of the Library
+
+- `README.md`               — project overview & quick usage
+- `pyproject.toml`          — packaging, dependencies, dev/test config
+- `LICENSE`                 — GPL-2.0-only license
+- `docs/`                   — docs site content / docs README
+- `src/key_multivalue_storage/`
+  - `__init__.py`           — package exports, version, rich help
+  - `storage.py`            — main Storage class (core functionality)
+  - `storage.pyi`           — type stubs for Storage API
+  - `load.py`               — loading helpers (Load class)
+  - `edit.py`               — editing helpers (Edit class)
+  - `delete.py`             — deletion helpers (Delete class)
+  - `utils/`
+    - `exceptions.py`       — custom exceptions (KeyNotFoundError, NoInstantiationError)
+    - `warnings.py`         — custom warning classes and deprecation helpers
+- `test/`
+  - `test-*.py`             — extensive test scripts exercising storage and helpers
+  - `__main__.py`           — test runner entrypoint / automation helpers
+- `docs/README.md`          — points to docs site and wiki, see `docs` branch for more info
+
 # Main Classes
 
 > [!note]
