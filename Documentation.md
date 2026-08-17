@@ -67,10 +67,12 @@ Storage.auto_delete_self = True
 
 # Structure of the Library
 
+> [!note]
+> Certain items that aren't part of the public API and/or are part of repo systems like workflows are not shown here
+
 - `README.md`               — project overview & quick usage
 - `pyproject.toml`          — packaging, dependencies, dev/test config
 - `LICENSE`                 — GPL-2.0-only license
-- `docs/`                   — docs site content / docs README
 - `src/key_multivalue_storage/`
   - `__init__.py`           — package exports, version, rich help
   - `storage.py`            — main Storage class (core functionality)
@@ -84,7 +86,6 @@ Storage.auto_delete_self = True
 - `test/`
   - `test-*.py`             — extensive test scripts exercising storage and helpers
   - `__main__.py`           — test runner entrypoint / automation helpers
-- `docs/README.md`          — points to docs site and wiki, see `docs` branch for more info
 
 # Main Classes
 
