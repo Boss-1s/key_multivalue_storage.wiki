@@ -113,8 +113,10 @@ None for now...
 
 *Stable Release tag: `v1.6.0.20280108`*
 
+> [!caution]
+> This will be the last update in the `kms-semver1.x` series. If you are still using this series of updates by then, you should switch over to `kms-semver2.x` instead.
+
 #### Features
-* Complete YAML parsing support for automation...
 * Begin deprecation and LTS/EOS of kms-semver1.x series
 
 #### Bug Fixes
