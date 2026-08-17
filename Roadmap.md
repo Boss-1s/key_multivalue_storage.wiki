@@ -11,16 +11,13 @@ kms will **NEVER** have the following features:
 * The ability to interact with the following file extensions: `*.txt`, `*.rtf`, `*.dbf`, `*.html`, `*.mdb`, `*.accdb`
 * The reliance on other libraries that function similar to kms
 
-## Known Bugs
+## Accepted Issues
 
-> [!note]
-> Only bugs relating to the library directly are here. Other issues relating to docs, tests, etc. are not included. For all the issues, [click here.](https://github.com/boss-1s/key_multivalue_storage/issues)
+[See bugs here.](https://github.com/Boss-1s/key_multivalue_storage/issues?q=is%3Aissue%20state%3Aopen%20label%3Abug)
 
-* [**#14**](https://github.com/Boss-1s/key_multivalue_storage/issues/14) - _tests failing due to legacy Windows shell refusing `utf-8` encoding._ This is currently **planned to be fixed in kms-semver1.3.1**.
-* [**#26**](https://github.com/Boss-1s/key_multivalue_storage/issues/26) - _Storage not assignable to type `dict[str, dict[str, Any]]`._ This is currently **planned to be fixed in kms-semver1.3.1**.
-* [**#67**](https://github.com/Boss-1s/key_multivalue_storage/issues/67) - _bug: cannot cast `Storage` to `dict`._ This is currently **planned to be fixed in kms-semver1.3.1**.
-* [**#68**](https://github.com/Boss-1s/key_multivalue_storage/issues/68) - _bug: `del self` does not work._ This is currently **planned to be fixed in kms-semver1.3.1**.
-* [**#76**](https://github.com/Boss-1s/key_multivalue_storage/issues/76) - _bug: `__add__` updates self._ This is currently **planned to be fixed in kms-semver1.3.1**.
+[See refactorization requests here.](https://github.com/Boss-1s/key_multivalue_storage/issues?q=is%3Aissue%20state%3Aopen%20label%3Arefactor)
+
+[See feature requests here.](https://github.com/Boss-1s/key_multivalue_storage/issues?q=is%3Aissue%20state%3Aopen%20label%3Aenhancement)
 
 ## Full Roadmap
 
