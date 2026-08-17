@@ -95,6 +95,8 @@ None for now...
 #### Features
 * Multiple file format support (`.json`, `.yaml`, `.yml`)
 * YAML parsing and editing
+* Find custom UUIDv7 library so that no fallback to UUIDv4 is necessary
+* Allow choosing type of UUID as the instance ID
 * Begin shift to 2.0
 
 #### Bug Fixes
@@ -106,18 +108,19 @@ None for now...
 ---
 
 ### kms-semver1.6.0
+- **Projected Stable Release Date: 2028/01/08**
+- **Projected Alpha 0 Release Date: 2027/10/05**
 
-No plans for kms-semver1.6.0 yet.
-<!--
-* Custom UUIDv7 library so that no fallback to UUIDv4 is necessary
+*Stable Release tag: `v1.6.0.20280108`*
+
+#### Features
 * Complete YAML parsing support for automation...
-* more...?-->
+* Begin deprecation and LTS/EOS of kms-semver1.x series
 
-<!--
-## Breaking Changes in kms-semver1.4
-> [!note]
-> This list is actively being updated. You can see the changes by checking out the [PR](/Boss-1s/key_multivalue_storage/pull/4) or checking out the [`beta`](/Boss-1s/key_multivalue_storage/tree/semver1.3.x) branch.
--->
+#### Bug Fixes
+* None for now...
+
+This update will not have a deprecation cycle.
 
 ---
 
