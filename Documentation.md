@@ -229,9 +229,11 @@ a single key-multivalue pair and its values.
 
 ##### Arguments
 
-- `file_path: str`: The file path to load from.
-- `key: Any`: The key to search for in the loaded data.
-- `raw: bool=False`: Whether to return the raw data or decode it.
+| Symbol | Type Hint | Default | Description |
+|----|----|----|----|
+|`file_path`|`str`|Required|Path to JSON file.|
+|`key`|`Any`|Required|Top-level key to search for (strings recommended).|
+|`raw`|`bool`|`False`|If `False` attempt to decode encoded values; if `True` return raw stored values.|
 
 ##### Output
 
@@ -241,7 +243,11 @@ a single key-multivalue pair and its values.
 ##### Example
 
 ```py
+s = Storage.Load.by_key("db.json", "users")
+print(repr(s))
 ```
+
+---
 
 #### `Storage.Load.by_index()`
 
@@ -261,9 +267,11 @@ Do note that this method bases the start index at 0.
 
 ##### Arguments
 
-- `file_path: str`: The file path to load from.
-- `index: int`: The index to search by in the loaded data.
-- `raw: bool=False`: Whether to return the raw data or decode it.
+| Symbol | Type Hint | Default | Description |
+|----|----|----|----|
+|`file_path`|`str`|Required|Path to JSON file.|
+|`index`|`int`|Required|0-based index of top-level key to return.|
+|`raw`|`bool`|`False`|If `False` attempt to decode encoded values; if `True` return raw stored values.|
 
 ##### Returns
 
@@ -274,6 +282,8 @@ Do note that this method bases the start index at 0.
 
 ```py
 ```
+
+---
 
 #### `Storage.Load.keys()`
 
@@ -287,7 +297,10 @@ def keys(cls,
 Load a json file and returns the keys of that file.
 
 ##### Arguments
-- `file_path: str`: The file path to load from.
+
+| Symbol | Type Hint | Default | Description |
+|----|----|----|----|
+|`file_path`|`str`|Required|Path to JSON file.|
 
 ##### Returns
 - `list[str]`: A list containing strings of the top level keys in the loaded JSON file.
@@ -297,6 +310,8 @@ Load a json file and returns the keys of that file.
 
 ```py
 ```
+
+---
 
 #### `Storage.Load.values()`
 
@@ -317,10 +332,13 @@ Unlike other loading methods, this one returns the raw values by default.
 Keys can also be returned as a key-value pair if keys=True.
 
 ##### Arguments
-- `file_path: str`: The file path to load from.
-- `key: Any`: The key to search for in the loaded data.
-- `keys: bool=False`: Whether to return the values as a list of key-value pairs or just the values.
-- `raw: bool=True`: Whether to return the raw data or decode it.
+
+| Symbol | Type Hint | Default | Description |
+|----|----|----|----|
+|`file_path`|`str`|Required|Path to JSON file.|
+|`key`|`Any`|Required|Top-level key to fetch values for.|
+|`keys`|`bool`|`False`|If `True`, returns `["prop: value", ...]` strings; otherwise returns list of values.|
+|`raw`|`bool`|`True`|If `True`, return raw stored values (no decode). If `False`, attempt to decode encoded ints.|
 
 ##### Returns
 - `list[str]`: A list containing the values under the specified key in the loaded data. If `keys=True`, then the list will contain key-value pairs in the format "key: value".
@@ -347,6 +365,91 @@ Keys can also be returned as a key-value pair if keys=True.
 ## `Storage.Delete`
 
 ### Methods
+
+#### `Delete.by_propkey()`
+
+```py
+@classmethod
+def by_propkey(cls,
+               file_path: str,
+               top_lv_key: Any,
+               property_key: str
+              ) -> None
+```
+
+Delete a property/subkey inside a top-level key.
+
+##### Arguments
+
+| Symbol | Type Hint | Default | Description |
+|----|----|----|----|
+|`file_path`|`str`|Required|Path to JSON file.|
+|`top_lv_key`|`Any`|Required|Top-level key (recommended `str`).|
+|`property_key`|`str`|Required|Subkey to delete.|
+
+##### Outputs
+- None. Writes file without the subkey. Raises `KeyNotFoundError` if key or property missing.
+
+##### Examples
+```py
+Storage.Delete.by_propkey("db.json", "users", "temp")
+```
+
+---
+
+#### `Delete.by_key()`
+
+```py
+@classmethod
+def by_key(cls, file_path: str, key: Any) -> None
+```
+
+Delete a top-level key (and its subkeys) entirely from the JSON file.
+
+##### Arguments
+
+| Symbol | Type Hint | Default | Description |
+|----|----|----|----|
+|`file_path`|`str`|Required|Path to JSON file.|
+|`key`|`Any`|Required|Top-level key to delete.|
+
+##### Outputs
+- None. Writes updated JSON. Raises `KeyNotFoundError` if key missing.
+
+##### Examples
+```py
+Storage.Delete.by_key("db.json", "old_key")
+```
+
+---
+
+#### `Delete.all()`
+
+```py
+@staticmethod
+def all(file_path: str, warn: bool=True) -> None
+```
+
+Delete all data in the JSON file (overwrite with `{}`). Shows a `DeleteWarning` unless `warn=False` or the `DeleteWarning` is being ignored via `warnings` filters.
+
+##### Arguments
+
+| Symbol | Type Hint | Default | Description |
+|----|----|----|----|
+|`file_path`|`str`|Required|Path to JSON file.|
+|`warn`|`bool`|`True`|If `True` show a `DeleteWarning` before deleting. If `False`, skip the warning. Ignoring `DeleteWarning` via `warnings.filterwarnings` also suppresses the prompt.|
+
+##### Outputs
+- None. Writes `{}` to file.
+
+##### Examples
+```py
+# Normal run: warns
+Storage.Delete.all("db.json")
+
+# To force without warning:
+Storage.Delete.all("db.json", warn=False)
+```
 
 ### Other Info
 
