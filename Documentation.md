@@ -1,3 +1,4 @@
+
 > [!Note]
 > **To use this library, you must have Python installed on your device.**
 >
@@ -81,8 +82,8 @@ Storage.auto_delete_self = True
   - `edit.py`               — editing helpers (Edit class)
   - `delete.py`             — deletion helpers (Delete class)
   - `utils/`
-    - `exceptions.py`       — custom exceptions (KeyNotFoundError, NoInstantiationError)
-    - `warnings.py`         — custom warning classes and deprecation helpers
+    - `exceptions.py`       — custom exceptions (KeyNotFoundError, NoInstantiationError, etc.)
+    - `warnings.py`         — custom warning classes and private decorators
 - `test/`
   - `test-*.py`             — extensive test scripts exercising storage and helpers
   - `__main__.py`           — test runner entrypoint / automation helpers
@@ -178,36 +179,214 @@ This method does not return anything.
 
 ##### Examples
 
-> [!note]
-> Continuing from the above example...
+```py
+db = Storage("settings", theme="dark", timeout=30)
+db.store("config.json")            # writes config.json
+db.store("config", encode=True)    # will append .json -> config.json and encode values
+```
+
+---
+
+#### `Storage.to_dict()`
 
 ```py
+def to_dict(self) -> dict[str, dict[str, Any]]
+```
 
-# Now that we have the data wrapped, we can store it!
-# Store data by appending `.store()` to the end of the Storage instance.
-simple_db.store("a_json_file.json", indent=4)
+Return the `Storage` instance represented as a nested dict `{top_level_key: {subkey: value}}`. **Use this method as a fallback if `dict(Storage)` ever fails.**
 
-# Setting the argument 'instant_delete' will delete the object after storage.
-# You can also change this globally by setting 'Storage.auto_delete_self' to 'True'.
-will_be_delete = Storage("foo", bar="val")
-will_be_delete.store("db.json", instant_delete=True)
+##### Arguments
+- None
 
-try:
-    will_be_delete # Will raise NameError
-except NameError:
-    pass
+##### Outputs
+- `dict[str, dict[str, Any]]` — dict representation of the `Storage` instance.
 
-# Setting 'encode' to 'True' will encode the VALUES to be stored.
-# Keys WILL NOT BE ENCODED.
-# The values are encoded with a simple character-matching system.
-# This may be refactored in the future.
-from_dict.store("a_json_file.json", encode=True) # You can store multiple objects in one file!
+##### Examples
+```py
+db = Storage("users", alice="id1")
+print(db.to_dict())  # {"users": {"alice": "id1"}}
+```
 
+---
+
+#### `Storage.keys()`
+
+```py
+def keys(self) -> KeysView[Any]
+```
+
+Return a keys-view for the top-level key (helper to make `dict(Storage)` possible).
+
+##### Arguments
+- None
+
+##### Outputs
+- `KeysView[Any]` — view containing the top-level key.
+
+##### Examples
+```py
+db = Storage("k", a=1)
+print(list(db.keys()))  # ["k"]
 ```
 
 ### Special Methods
 
+#### `__getitem__`
+
+```py
+def __getitem__(self, key: str | int | slice) -> Any
+```
+
+- If `key` equals the top-level key returns the values dict; if `str` returns the subvalue; if `int` returns subvalue by index; if `slice` returns a list of values.
+
+##### Examples
+```py
+db = Storage("s", a=1, b=2)
+print(db["a"])      # 1
+print(db[0])        # value of first subkey
+print(db["s"])      # {'a': 1, 'b': 2}
+```
+
+---
+
+#### `__setitem__`
+
+```py
+def __setitem__(self, key: str | int, value: Any) -> None
+```
+
+- Set subkey by name or set value by integer index.
+
+##### Examples
+```py
+db["c"] = 3
+db[0] = "new"   # replace value at index 0
+```
+
+---
+
+#### `__delitem__`
+
+```py
+def __delitem__(self, key: str | int | slice) -> None
+```
+
+- Delete subkey by name, or by index/slice.
+
+##### Examples
+```py
+del db["a"]
+del db[0]
+```
+
+---
+
+#### `__len__`
+
+```py
+def __len__(self) -> int
+```
+
+- Returns number of subkeys.
+
+##### Examples
+```py
+len(db)  # number of subkeys
+```
+
+---
+
+#### `__contains__`
+
+```py
+def __contains__(self, item: Any) -> bool
+```
+
+- Membership in subkeys.
+
+##### Examples
+```py
+if "alice" in db:
+    print("exists")
+```
+
+---
+
+#### `__iter__`
+
+```py
+def __iter__(self) -> Generator[str | uuid.UUID | dict[str, Any], None, None]
+```
+
+- Yields top-level key first, then each `{subkey: value}` as single-item dicts.
+
+##### Examples
+```py
+for item in db:
+    print(item)
+```
+
+---
+
+#### Operator behaviors
+
+> [!important]
+> `Storage` uses `functools.total_ordering` to auto-complete certain comparison methods.
+
+- `__add__(self, other: Storage | dict[str, Any] | list[Any]) -> Storage` — merges values (warnings on non-Storage inputs).
+- `__sub__(self, other: Storage | dict[str, Any]) -> Storage` — subtraction based on overlapping keys.
+- `__truediv__(self, other: Storage | dict | int) -> Storage | list[Storage]` — with `int`: split into equal parts; with `Storage`/`dict`: performs subtraction logic.
+- `__and__`, `__or__`, `__xor__` — set-like intersection/union/symmetric-difference of subkeys; often return `Storage` or `0` if empty.
+- `__lshift__`, `__rshift__` — slice-like operations by index.
+- Comparison dunders follow `total_ordering` semantics with key-matching restrictions.
+
+##### Examples
+```py
+a = Storage("k", foo=1, bar=2)
+b = Storage("k", baz=3, bar=9)
+c = a | b   # union -> Storage with foo, bar, baz
+d = a & b   # intersection -> Storage with bar only
+parts = a / 2  # splits into list of Storage containing two equal sections of it (if length divisible)
+```
+
+---
+
+#### `Storage.__enter__()` / `Storage.__exit__()`
+
+```py
+def __enter__(self) -> dict
+
+def __exit__(self,
+           exc_type: type[BaseException] | None,
+           exc_val: BaseException | None,
+           exc_tb: TracebackType | None
+          ) -> bool
+```
+
+Use `Storage` in a `with`-statement. Preferred over deprecated `auto_delete_self` behavior. **Will be refined in kms-semver2.0.0.**
+
+##### Arguments
+- `__enter__`: none
+- `__exit__`: standard context manager exception params
+
+##### Outputs
+- `__enter__`: returns `dict(self.values)`
+- `__exit__`: returns `True` on success; prints info on errors and returns `False` to propagate exceptions.
+
+##### Examples
+```py
+with Storage("tmp", a=1, b=2) as data:
+    # data is dict of values
+    print(data)
+```
+
 ### Other Info
+
+- `auto_delete_self` class attribute and `instant_delete` argument to `store()` are deprecated — prefer `with Storage(...)` usage.
+- Format specifiers `.tuplef` and `.tuplet` are deprecated and will be removed in v2.0.
+- **As of `kms-semver1.3.1`, you can do the following:**
+	- Cast any `Storage` instance into a `dict` using the `dict()` constructor
+	- Type-hint `Storage`with the subscription format `Storage[TopKey, SubKey, SubVal]`
 
 ## `Storage.Load`
 
@@ -358,6 +537,100 @@ Keys can also be returned as a key-value pair if keys=True.
 
 ### Methods
 
+#### `Storage.Edit.propkey()`
+
+```py
+@classmethod
+def propkey(cls,
+            file_path: str,
+            top_lv_key: Any,
+            oldpropkey: str,
+            newpropkey: str,
+            noexist_ok: bool=True
+           ) -> None
+```
+
+Rename a subkey within a top-level key.
+
+##### Arguments
+
+| Symbol | Type Hint | Default | Description |
+|----|----:|----|----|
+|`file_path`|`str`|Required|Path to JSON file.|
+|`top_lv_key`|`Any`|Required|Top-level key (recommended `str`).|
+|`oldpropkey`|`str`|Required|Existing subkey to rename.|
+|`newpropkey`|`str`|Required|New name for the subkey.|
+|`new`|`bool`|`True` (DEPRECATED)|Deprecated alias for `noexist_ok`.|
+|`noexist_ok`|`bool`|`True`|If `True`, create `newpropkey` with empty value when `oldpropkey` missing; otherwise raise `KeyNotFoundError`.|
+
+##### Outputs
+- `None`. `KeyNotFoundError` may be raised if any key is not found.
+
+##### Examples
+```py
+Storage.Edit.propkey("db.json", "users", "username", "user_name")
+```
+
+---
+
+#### `Storage.Edit.propval()`
+
+```py
+@classmethod
+def propval(cls,
+            file_path: str,
+            top_lv_key: Any,
+            propkey: str,
+            newval: str
+           ) -> None
+```
+
+Changes the value for an existing subkey under a top-level key.
+
+##### Arguments
+
+| Symbol | Type Hint | Default | Description |
+|----|----:|----|----|
+|`file_path`|`str`|Required|Path to JSON file.|
+|`top_lv_key`|`Any`|Required|Top-level key (recommended `str`).|
+|`propkey`|`str`|Required|Subkey whose value will be changed.|
+|`newval`|`str`|Required|New value for the subkey.|
+
+##### Outputs
+- `None`. Raises `KeyNotFoundError` if top-level key missing.
+
+##### Examples
+```py
+Storage.Edit.propval("db.json", "users", "alice", "new-id")
+```
+
+---
+
+#### `Storage.Edit.key()`
+
+```py
+@classmethod
+def key(cls, file_path: str, oldkey: Any, newkey: Any) -> None
+```
+
+Renames any top-level key in the JSON file; values stay unchanged.
+
+##### Arguments
+
+| Symbol | Type Hint | Default | Description |
+|----|----:|----|----|
+|`file_path`|`str`|Required|Path to JSON file.|
+|`oldkey`|`Any`|Required|Existing top-level key to rename.|
+|`newkey`|`Any`|Required|New top-level key name.|
+
+##### Outputs
+- `None`. Raises `KeyNotFoundError` if `oldkey` missing.
+
+##### Examples
+```py
+Storage.Edit.key("db.json", "users", "accounts")
+```
+
 ### Other Info
 
 - This class cannot be instantiated. Attempting to do so will raise [`kms.NoInstantiationError`](#kmsnoinstantiationerror).
@@ -366,7 +639,7 @@ Keys can also be returned as a key-value pair if keys=True.
 
 ### Methods
 
-#### `Delete.by_propkey()`
+#### `Storage.Delete.by_propkey()`
 
 ```py
 @classmethod
@@ -377,7 +650,7 @@ def by_propkey(cls,
               ) -> None
 ```
 
-Delete a property/subkey inside a top-level key.
+Delete a subkey inside a top-level key.
 
 ##### Arguments
 
@@ -388,7 +661,7 @@ Delete a property/subkey inside a top-level key.
 |`property_key`|`str`|Required|Subkey to delete.|
 
 ##### Outputs
-- None. Writes file without the subkey. Raises `KeyNotFoundError` if key or property missing.
+- `None`. Raises `KeyNotFoundError` if key or property missing.
 
 ##### Examples
 ```py
@@ -397,7 +670,7 @@ Storage.Delete.by_propkey("db.json", "users", "temp")
 
 ---
 
-#### `Delete.by_key()`
+#### `Storage.Delete.by_key()`
 
 ```py
 @classmethod
@@ -414,7 +687,7 @@ Delete a top-level key (and its subkeys) entirely from the JSON file.
 |`key`|`Any`|Required|Top-level key to delete.|
 
 ##### Outputs
-- None. Writes updated JSON. Raises `KeyNotFoundError` if key missing.
+- `None`. Raises `KeyNotFoundError` if key missing.
 
 ##### Examples
 ```py
@@ -423,7 +696,7 @@ Storage.Delete.by_key("db.json", "old_key")
 
 ---
 
-#### `Delete.all()`
+#### `Storage.Delete.all()`
 
 ```py
 @staticmethod
@@ -440,7 +713,7 @@ Delete all data in the JSON file (overwrite with `{}`). Shows a `DeleteWarning` 
 |`warn`|`bool`|`True`|If `True` show a `DeleteWarning` before deleting. If `False`, skip the warning. Ignoring `DeleteWarning` via `warnings.filterwarnings` also suppresses the prompt.|
 
 ##### Outputs
-- None. Writes `{}` to file.
+- `None`.
 
 ##### Examples
 ```py
@@ -449,6 +722,12 @@ Storage.Delete.all("db.json")
 
 # To force without warning:
 Storage.Delete.all("db.json", warn=False)
+
+# Or, filter out the warning to skip warn
+import warnings, key_multivalue_storage as kms
+
+warnings.filterwarning(action='ignore', category=kms.DeleteWarning)
+Storage.Delete.all("db.json") # Works just like when warn is set to False!
 ```
 
 ### Other Info
