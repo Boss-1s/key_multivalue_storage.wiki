@@ -27,7 +27,9 @@ There are several important vocabulary words you might want to tuck in your back
     }
 }
 ```
+
 *All of this is stored within the Storage object collectively:*
+
 ```py
 from key_multivalue_storage import Storage
 
@@ -38,7 +40,7 @@ Storage("my_data",
 ```
 
 ## Project Branches & Release Logic
-This repo has a couple branches. Each branch focuses on a specific minor version of kms. You can tell which minor version it focuses on by looking at the branch name. For example, the branch 'semver1.2.x' focuses on updates to `kms-semver1.2.x...`. Versions that have reached EOL will be named as `eol/semver...`. Legacy versions like `kms-v1.2/2026.01.04` will be named as `releases/v[PyPi Version]`. Otherwise, each branch will receive updates as usual. **The default branch will always be the branch with the latest stable/release candidate minor version.**
+This repo has a couple branches. Each branch focuses on a specific minor version of kms. You can tell which minor version it focuses on by looking at the branch name. For example, the branch 'semver1.2.x' focuses on updates to `kms-semver1.2.x...`. Versions that have reached EOL will be named as `eol/semver...`. Legacy versions like `kms-v1.2/2026.01.04` will be named as `releases/v[PyPi Version]`. Otherwise, each branch will receive updates as usual. **The default branch will be either a) the stable branch, if development for the next major/minor version has not yet started, or b) the *unstable* development branch, after the first alpha has been released.**
 
 Nightly builds will **ALWAYS** be available for each branch.
 
@@ -51,11 +53,27 @@ Minor patches are never scheduled. They are only released when a fatal bug is in
 
 ### Major Patches
 
-Starting from `kms-semver1.3.0`, **major patches will occur every 5~6 _weeks_.** This, of course, is subject to change, and may be temporarily altered to sync up with other real-life schedules, as in the case of `kms-semver1.3.1` being released **two weeks after `kms-semver1.3.0`** but `kms-semver1.3.2` being released ***eight weeks* after `kms-semver1.3.1`**.
+Starting from `kms-semver1.3.0`, **major patches will occur every 5~6 _weeks_.** This, of course, is subject to change, and may be temporarily altered to sync up with other real-life schedules, as in the case of `kms-semver1.3.1` being released **two weeks after `kms-semver1.3.0`** but `kms-semver1.3.2` being released ***eight weeks* after `kms-semver1.3.1`**. I will usually try to match up major patches with the development branch's pre-releases.
 
 ### Minor Updates
 
-Starting from `kms-semver1.3.1`, **minor updates will occur every 5~6 _months_.** Like major patches, this is subject to, what is usually, a temporary change. Each minor update has its own branch, starting from the `kms-semver1.2.x` series (which starts at update `kms-semver1.2.2/2026.05.06b`), which is housed on the branch `semver1.2.x`. Currently, **the default branch is the curent stable series's branch**; however, I may change it so that the _development version_ gets the title of 'default branch'.
+Starting from `kms-semver1.3.1`, **minor updates will occur every 5~6 _months_.** Like major patches, this is subject to, what is usually, a temporary change. Each minor update has its own branch, starting from the `kms-semver1.2.x` series (which starts at update `kms-semver1.2.2/2026.05.06b`), which is housed on the branch `semver1.2.x`. **The default branch will be the current stable series's branch until the development branch has reached its first alpha.**
+
+Also, regarding update lifecycles, here is a table showing the usual lifecycle of an update. `kms-semver1.3.x` is used as an example.
+
+| Release | Stage | Allowed | Start Date | Concurrency |
+| :---: | :---: | :---: | :---: | :---: |
+| v1.3.0a0 | Alpha | Everything | 2026/05/23 | v1.2.3 |
+| v1.3.0a4 | Alpha | Everything | 2026/07/03 | v1.2.4 (2026.07.02) |
+| v1.3.0b0 | Beta | Bugfixes and security updates only | 2026/07/21 | --- |
+| v1.3.0rc0 | Release Candidate | Security updates only | 2026/07/24 | v1.2.5 (Maintenance) |
+| v1.3.0 | Stable | Minor features, bugfixes, security updates | 2026/07/30 | --- |
+| v1.3.3 | Stable | bugfixes and security updates ONLY | 2026/10/12 | v1.4.0a0 |
+| v1.3.6 | Maintenance | crtical security updates ONLY | 2027/01/03 | v1.4.0 (stable) |
+| v1.3.7 | EOS | nothing, support has ended | 2027/03/31 | v1.5.0a0 |
+| v1.3.7 | EOL | nothing, version is no longer available and branch will be deleted | 2027/06/30 | v1.5.0 (stable) |
+
+TL;DR **an update is usually supported for about 9-10 months before EOS (starting from pre-release), then removed about 13 months after its first pre-release (or 11 months after its first stable release).**
 
 ### PR Rules
 
