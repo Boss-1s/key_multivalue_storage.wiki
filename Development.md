@@ -51,11 +51,11 @@ Nightly builds will **ALWAYS** be available for each branch.
 #### Minor Patches
 Minor patches are never scheduled. They are only released when a fatal bug is in need of attention and cannot wait until the next major patch.
 
-### Major Patches
+#### Major Patches
 
 Starting from `kms-semver1.3.0`, **major patches will occur every 5~6 _weeks_.** This, of course, is subject to change, and may be temporarily altered to sync up with other real-life schedules, as in the case of `kms-semver1.3.1` being released **two weeks after `kms-semver1.3.0`** but `kms-semver1.3.2` being released ***eight weeks* after `kms-semver1.3.1`**. I will usually try to match up major patches with the development branch's pre-releases.
 
-### Minor Updates
+#### Minor Updates
 
 Starting from `kms-semver1.3.1`, **minor updates will occur every 5~6 _months_.** Like major patches, this is subject to, what is usually, a temporary change. Each minor update has its own branch, starting from the `kms-semver1.2.x` series (which starts at update `kms-semver1.2.2/2026.05.06b`), which is housed on the branch `semver1.2.x`. **The default branch will be the current stable series's branch until the development branch has reached its first alpha.**
 
