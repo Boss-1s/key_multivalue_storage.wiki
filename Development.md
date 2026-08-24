@@ -63,15 +63,15 @@ Also, regarding update lifecycles, here is a table showing the usual lifecycle o
 
 | Release | Stage | Allowed | Start Date | Concurrency |
 | :---: | :---: | :---: | :---: | :---: |
-| v1.3.0a0 | Alpha | Everything | 2026/05/23 | v1.2.3 |
-| v1.3.0a4 | Alpha | Everything | 2026/07/03 | v1.2.4 (2026.07.02) |
-| v1.3.0b0 | Beta | Bugfixes and security updates only | 2026/07/21 | --- |
-| v1.3.0rc0 | Release Candidate | Security updates only | 2026/07/24 | v1.2.5 (Maintenance) |
-| v1.3.0 | Stable | Minor features, bugfixes, security updates | 2026/07/30 | --- |
-| v1.3.3 | Stable | bugfixes and security updates ONLY | 2026/10/12 | v1.4.0a0 |
-| v1.3.6 | Maintenance | crtical security updates ONLY | 2027/01/03 | v1.4.0 (stable) |
-| v1.3.7 | EOS | nothing, support has ended | 2027/03/31 | v1.5.0a0 |
-| v1.3.7 | EOL | nothing, version is no longer available and branch will be deleted | 2027/06/30 | v1.5.0 (stable) |
+| v1.3.0a0 | Alpha (Feature) | Everything | 2026/05/23 | v1.2.3 |
+| v1.3.0a4 | Alpha (Feature) | Everything | 2026/07/03 | v1.2.4 (2026.07.02) |
+| v1.3.0b0 | Beta (Bugfix) | refactors, bugfixes and security updates | 2026/07/21 | --- |
+| v1.3.0rc0 | Release Candidate (Stable) | Security updates only | 2026/07/24 | v1.2.5 (Maintenance) |
+| v1.3.0 | Stable (Bugfix) | refactors, bugfixes, security updates | 2026/07/30 | --- |
+| v1.3.3 | Stable (Bugfix/Security) | bugfixes and security updates ONLY | 2026/10/12 | v1.4.0a0 |
+| v1.3.6 | Maintenance (Security) | crtical security updates ONLY | 2027/01/03 | v1.4.0 (stable) |
+| v1.3.7 | EOS (End of Support) | nothing, support has ended | 2027/03/31 | v1.5.0a0 |
+| v1.3.7 | EOL (End of Life) | nothing, version is no longer available and branch will be locked | 2027/06/30 | v1.5.0 (stable) |
 
 TL;DR **an update is usually supported for about 9-10 months before EOS (starting from pre-release), then removed about 13 months after its first pre-release (or 11 months after its first stable release).**
 
