@@ -40,7 +40,7 @@ Storage("my_data",
 ```
 
 ## Project Branches & Release Logic
-This repo has a couple branches. Each branch focuses on a specific minor version of kms. You can tell which minor version it focuses on by looking at the branch name. For example, the branch 'semver1.2.x' focuses on updates to `kms-semver1.2.x...`. Versions that have reached EOL will be named as `eol/semver...`. Legacy versions like `kms-v1.2/2026.01.04` will be named as `releases/v[PyPi Version]`. Otherwise, each branch will receive updates as usual. **The default branch will be either a) the stable branch, if development for the next major/minor version has not yet started, or b) the *unstable* development branch, after the first alpha has been released.**
+This repo has a couple branches. Each branch focuses on a specific minor version of kms. You can tell which minor version it focuses on by looking at the branch name. For example, the branch 'semver1.2.x' focuses on updates to `kms-semver1.2.x...`. Versions that have reached EOL will be named as `eol/semver...`. Legacy versions like `kms-v1.2/2026.01.04` will be named as `releases/v[PyPi Version]`. Otherwise, each branch will receive updates as usual. **The default branch will be either a) the stable branch, if development for the next major/minor version has not yet started, or b) the *unstable* development branch, if the (new) branch has been created and development has started.**
 
 Nightly builds will **ALWAYS** be available for each branch.
 
