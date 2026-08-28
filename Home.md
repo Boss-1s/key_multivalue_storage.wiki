@@ -1,3 +1,15 @@
+> [!caution]
+> This wiki is no longer maintained. Please go to the official docs website instead -> [https://boss-1s.github.io/key_multivalue_storage](https://boss-1s.github.io/key_multivalue_storage)
+
+## Docs branch: [click here](https://GitHub.com/Boss-1s/key_multivalue_storage/tree/docs)
+## Docs folder on semver1.4.x: [click here](https://github.com/Boss-1s/key_multivalue_storage/tree/semver1.4.x/docs)
+## Docs folder on docs: [click here](https://GitHub.com/Boss-1s/key_multivalue_storage/tree/docs/docs)
+
+> [!warning]
+> Anything below this message is no longer maintained. Please take caution when reading this old information. :/
+
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+
 # Welcome to the key_multivalue_storage wiki!
 
 > [!warning]
